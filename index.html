@@ -1,0 +1,1774 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="blue">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GameZone</title>
+<link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiR2FtZVpvbmUiLCJzaG9ydF9uYW1lIjoiR1oiLCJzdGFydF91cmwiOiIuIiwiZGlzcGxheSI6InN0YW5kYWxvbmUiLCJiYWNrZ3JvdW5kX2NvbG9yIjoiIzA1MDUwNyIsInRoZW1lX2NvbG9yIjoiIzNiODJmNiJ9">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+:root{
+--bg:#050507;--bg-surface:#0c0c10;--bg-card:#111116;--bg-elevated:#181820;--bg-hover:#1f1f28;
+--border:rgba(255,255,255,0.04);--border-hover:rgba(255,255,255,0.1);
+--text:#fafafa;--text-secondary:#888898;--text-muted:#555560;
+--accent:#3b82f6;--accent-hover:#60a5fa;--accent-glow:rgba(59,130,246,0.15);
+--success:#34d399;--success-bg:rgba(52,211,153,0.06);
+--danger:#f87171;--danger-bg:rgba(248,113,113,0.06);
+--warning:#fbbf24;--warning-bg:rgba(251,191,36,0.06);
+--gold:#d4a843;--gold-bg:rgba(212,168,67,0.06);
+--green:#34d399;--green-bg:rgba(52,211,153,0.06);
+--r-sm:6px;--r-md:10px;--r-lg:14px;--r-xl:18px;--r-2xl:24px;
+--ease:cubic-bezier(0.4,0,0.2,1);--tr:0.2s var(--ease);
+}
+[data-theme="obsidian"]{--accent:#c9a84c;--accent-hover:#dbb85e;--accent-glow:rgba(201,168,76,0.15);--gold:#c9a84c;--success:#5a8a5a}
+[data-theme="navy"]{--accent:#4a8aaa;--accent-hover:#5a9abb;--accent-glow:rgba(74,138,170,0.15)}
+[data-theme="charcoal"]{--accent:#6a9a80;--accent-hover:#7aaa90;--accent-glow:rgba(106,154,128,0.15)}
+[data-theme="blue"]{--accent:#3b82f6;--accent-hover:#60a5fa;--accent-glow:rgba(59,130,246,0.15)}
+[data-theme="green"]{--accent:#22c55e;--accent-hover:#4ade80;--accent-glow:rgba(34,197,94,0.15)}
+[data-theme="red"]{--accent:#ef4444;--accent-hover:#f87171;--accent-glow:rgba(239,68,68,0.15)}
+[data-theme="slate"]{--accent:#94a3b8;--accent-hover:#a8b8cc;--accent-glow:rgba(148,163,184,0.15)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased;transition:background 0.4s ease;line-height:1.5}
+::selection{background:var(--accent-glow);color:var(--text)}
+.wrapper{max-width:1200px;margin:0 auto;padding:0 20px}
+.navbar{position:sticky;top:0;z-index:100;background:rgba(5,5,7,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.navbar-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 20px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+.logo-mark{width:30px;height:30px;border-radius:var(--r-sm);background:var(--accent);display:flex;align-items:center;justify-content:center}
+.logo-mark svg{width:15px;height:15px;color:#fff}
+.logo-text{font-size:14px;font-weight:700;letter-spacing:-0.3px}
+.logo-text span{color:var(--accent)}
+.nav-center{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.nav-center::-webkit-scrollbar{display:none}
+.nav-link{padding:7px 12px;border-radius:var(--r-sm);color:var(--text-secondary);font-size:11px;font-weight:600;cursor:pointer;transition:all var(--tr);display:flex;align-items:center;gap:5px;border:none;background:none;font-family:inherit;white-space:nowrap;flex-shrink:0}
+.nav-link:hover{color:var(--text);background:var(--bg-hover)}
+.nav-link.active{color:var(--text);background:var(--bg-elevated)}
+.nav-link svg{width:13px;height:13px}
+.nav-right{display:flex;align-items:center;gap:6px}
+.pill{display:flex;align-items:center;gap:5px;padding:5px 10px;border-radius:100px;background:var(--bg-elevated);border:1px solid var(--border);font-size:10px;font-weight:500;color:var(--text-secondary)}
+.pill svg{width:11px;height:11px;color:var(--accent)}
+.btn-icon{width:30px;height:30px;border-radius:var(--r-sm);border:1px solid var(--border);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all var(--tr);color:var(--text-muted)}
+.btn-icon:hover{border-color:var(--border-hover);color:var(--text-secondary);background:var(--bg-elevated)}
+.btn-icon svg{width:13px;height:13px}
+.btn-logout{padding:5px 10px;border-radius:100px;border:1px solid var(--danger-bg);background:transparent;color:var(--danger);font-size:9px;font-weight:600;font-family:inherit;cursor:pointer;transition:all var(--tr);display:flex;align-items:center;gap:3px}
+.btn-logout:hover{background:var(--danger-bg)}
+.dropdown-wrap{position:relative}
+.dropdown{position:absolute;top:calc(100% + 8px);right:0;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-lg);padding:4px;min-width:160px;display:none;z-index:200;box-shadow:0 20px 60px rgba(0,0,0,0.5);opacity:0;transform:translateY(-6px);transition:all 0.2s}
+.dropdown.open{display:block;opacity:1;transform:translateY(0)}
+.dropdown-item{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:var(--r-sm);border:none;background:none;color:var(--text-secondary);font-size:11px;font-weight:500;cursor:pointer;width:100%;font-family:inherit;transition:all 0.15s}
+.dropdown-item:hover{background:var(--bg-elevated);color:var(--text)}
+.dropdown-item.active{color:var(--accent)}
+.dropdown-dot{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--border);flex-shrink:0}
+.dropdown-dot.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-glow)}
+.page{display:none;padding:24px 0 48px;animation:fadeIn 0.3s var(--ease)}
+.page.on{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.hero{margin-bottom:28px}
+.hero h1{font-size:24px;font-weight:800;letter-spacing:-0.5px;margin-bottom:6px;background:linear-gradient(135deg,var(--text) 0%,var(--text-secondary) 100%);background-clip: text;-webkit-background-clip:text}
+.hero p{color:var(--text-muted);font-size:13px;max-width:400px}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.room-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-xl);overflow:hidden;transition:all var(--tr)}
+.room-card:hover{border-color:var(--border-hover);transform:translateY(-2px)}
+.room-card.active{border-color:var(--success);box-shadow:0 0 0 1px var(--success),0 8px 40px var(--success-bg)}
+.room-accent{height:2px;width:100%}.room-accent.vip{background:var(--gold)}.room-accent.eco{background:var(--green)}
+.room-body{padding:16px}
+.room-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.tag{display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:100px;font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px}
+.tag.vip{background:var(--gold-bg);color:var(--gold)}.tag.eco{background:var(--green-bg);color:var(--green)}
+.tag svg{width:9px;height:9px}
+.status{display:flex;align-items:center;gap:4px;font-size:9px;font-weight:500;color:var(--text-muted)}
+.status.live{color:var(--success)}
+.status.paused{color:var(--warning)}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--text-muted)}
+.status.live .dot{background:var(--success);animation:pulse 2s infinite}
+.status.paused .dot{background:var(--warning);animation:none}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+.room-name{font-size:14px;font-weight:700;margin-bottom:2px}
+.room-rate{font-size:10px;color:var(--text-muted);margin-bottom:8px}
+.room-end{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;color:var(--accent);margin-bottom:8px;display:none;align-items:center;gap:4px}
+.room-end.on{display:flex}
+.room-end svg{width:12px;height:12px;opacity:0.6}
+.live-box{background:var(--bg-elevated);border-radius:var(--r-md);padding:12px;margin-bottom:12px;display:none}
+.room-card.active .live-box{display:block}
+.live-label{font-size:8px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:3px}
+.live-val{font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:700;color:var(--success)}
+.live-time{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-secondary);margin-top:2px;letter-spacing:0.5px}
+.live-rem{font-size:9px;color:var(--warning);margin-top:2px;font-weight:600}
+.room-act{display:flex;gap:5px}
+.btn{padding:8px 14px;border-radius:var(--r-sm);border:none;font-size:11px;font-weight:600;font-family:inherit;cursor:pointer;transition:all var(--tr);display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.btn svg{width:12px;height:12px}
+.btn-p{background:var(--accent);color:#fff;flex:1}
+.btn-p:hover{background:var(--accent-hover)}
+.btn-g{background:var(--bg-elevated);color:var(--text-secondary);border:1px solid var(--border);flex:1}
+.btn-g:hover{border-color:var(--border-hover);color:var(--text)}
+.btn-d{background:var(--danger-bg);color:var(--danger);flex:1}
+.btn-w{background:var(--warning-bg);color:var(--warning);border:1px solid rgba(251,191,36,0.1)}
+.btn-sm{padding:5px 8px;font-size:10px}
+.login-bg{position:fixed;top:0;left:0;right:0;bottom:0;background:var(--bg);z-index:9999;display:flex;align-items:center;justify-content:center}
+.login-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px 32px;width:100%;max-width:340px;text-align:center;animation:fadeIn 0.5s var(--ease)}
+.login-icon{width:44px;height:44px;border-radius:var(--r-lg);background:var(--accent);display:flex;align-items:center;justify-content:center;margin:0 auto 18px}
+.login-icon svg{width:20px;height:20px;color:#fff}
+.login-card h2{font-size:18px;font-weight:800;letter-spacing:-0.3px;margin-bottom:6px}
+.login-card>p{color:var(--text-muted);font-size:11px;margin-bottom:24px}
+.login-inp{width:100%;padding:12px 14px;border-radius:var(--r-md);border:1px solid var(--border);background:var(--bg-elevated);color:var(--text);font-size:13px;font-weight:500;font-family:inherit;outline:none;margin-bottom:8px;transition:all var(--tr);text-align:center}
+.login-inp:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+.login-inp::placeholder{color:var(--text-muted)}
+.login-submit{width:100%;padding:12px;border:none;border-radius:var(--r-md);background:var(--accent);color:#fff;font-size:12px;font-weight:700;font-family:inherit;cursor:pointer;transition:all var(--tr)}
+.login-submit:hover{background:var(--accent-hover)}
+.calc-wrap{max-width:600px;margin:0 auto}
+.panel{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-xl);padding:24px;margin-bottom:16px}
+.panel-title{font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:12px}
+.toggle-group{display:flex;gap:2px;background:var(--bg-elevated);border-radius:var(--r-sm);padding:2px;margin-bottom:14px}
+.toggle-btn{flex:1;padding:10px;border:none;border-radius:var(--r-xs);background:transparent;color:var(--text-muted);font-size:12px;font-weight:600;font-family:inherit;cursor:pointer;transition:all var(--tr)}
+.toggle-btn.on{background:var(--bg-hover);color:var(--text)}
+.time-row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.time-box{display:flex;align-items:center;flex:1;background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--r-md);padding:3px;transition:all var(--tr)}
+.time-box:focus-within{border-color:var(--accent)}
+.time-box input{width:100%;background:transparent;border:none;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:700;text-align:center;padding:12px 4px;outline:none}
+.time-box input::placeholder{color:var(--text-muted);font-weight:400;font-size:16px;font-family:'Inter',sans-serif}
+.time-box .unit{color:var(--text-muted);font-size:11px;font-weight:600;padding-right:10px}
+.time-box .colon{color:var(--text-muted);font-size:16px;font-weight:700;padding:0 4px}
+.hint{font-size:11px;color:var(--text-muted);margin-top:4px}
+.room-opts{display:flex;gap:6px}
+.room-opt{flex:1;padding:14px;border-radius:var(--r-md);border:1px solid var(--border);background:var(--bg-elevated);color:var(--text-muted);font-size:13px;font-weight:600;font-family:inherit;cursor:pointer;transition:all var(--tr);text-align:center}
+.room-opt:hover{border-color:var(--border-hover)}
+.room-opt.v-on{border-color:var(--gold);background:var(--gold-bg);color:var(--gold)}
+.room-opt.e-on{border-color:var(--green);background:var(--green-bg);color:var(--green)}
+.result-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-xl);padding:24px;margin-bottom:16px;display:none}
+.result-card.on{display:block;animation:fadeIn 0.3s ease}
+.res-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.res-icon{width:32px;height:32px;border-radius:var(--r-sm);background:var(--success-bg);display:flex;align-items:center;justify-content:center}
+.res-icon svg{width:15px;height:15px;color:var(--success)}
+.res-head h3{font-size:15px;font-weight:700}
+.res-head p{font-size:11px;color:var(--text-muted)}
+.res-rows{display:flex;flex-direction:column;gap:6px}
+.res-row{display:flex;justify-content:space-between;font-size:12px}
+.res-row .l{color:var(--text-muted)}.res-row .v{color:var(--text-secondary);font-weight:600}
+.res-row .v.hl{color:var(--text);font-size:14px}
+.res-total{display:flex;justify-content:space-between;align-items:center;padding-top:14px;margin-top:8px;border-top:1px solid var(--border)}
+.res-total .l{font-size:15px;font-weight:700}
+.res-total .v{font-size:26px;font-weight:900;color:var(--success)}
+.rules{padding:8px 12px;background:var(--bg-elevated);border-radius:var(--r-sm);margin-top:12px}
+.rules p{font-size:11px;color:var(--text-muted);text-align:center;line-height:1.6}
+.rules span{color:var(--text-secondary);font-weight:600}
+.basic-calc{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-xl);overflow:hidden;max-width:450px;margin:0 auto}
+.bc-display{padding:32px 24px 20px;background:var(--bg-elevated);border-bottom:1px solid var(--border)}
+.bc-expr{font-size:16px;color:var(--text-muted);min-height:16px;margin-bottom:4px;text-align:right;font-family:'JetBrains Mono',monospace}
+.bc-res{font-family:'JetBrains Mono',monospace;font-size:48px;font-weight:700;color:var(--text);text-align:right;overflow:hidden}
+.bc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);padding:1px}
+.bc-btn{padding:20px;border:none;background:var(--bg-card);color:var(--text);font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:600;cursor:pointer;transition:all 0.15s;text-align:center}
+.bc-btn:hover{background:var(--bg-hover)}.bc-btn:active{background:var(--bg-elevated)}
+.bc-btn.op{color:var(--accent)}.bc-btn.fn{color:var(--text-muted);font-weight:400}
+.bc-btn.eq{background:var(--accent);color:#fff;font-weight:700}.bc-btn.eq:hover{background:var(--accent-hover)}
+.bc-btn.zero{grid-column:span 2}
+.modal-bg{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.7);backdrop-filter:blur(8px);z-index:1000;display:none;align-items:center;justify-content:center;padding:12px}
+.modal-bg.on{display:flex}
+.modal{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-xl);width:100%;max-width:580px;max-height:90vh;overflow-y:auto;animation:modalIn 0.3s var(--ease)}
+@keyframes modalIn{from{opacity:0;transform:scale(0.98) translateY(4px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal-hdr{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 12px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg-card);z-index:10}
+.modal-hdr h2{font-size:14px;font-weight:700}
+.modal-x{width:26px;height:26px;border-radius:var(--r-sm);border:none;background:var(--bg-elevated);color:var(--text-muted);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all var(--tr)}
+.modal-x:hover{color:var(--danger);background:var(--danger-bg)}.modal-x svg{width:12px;height:12px}
+.modal-body{padding:14px 18px 16px}
+.modal-ftr{padding:0 18px 16px;display:flex;gap:5px}
+.modal-ftr .btn{flex:1;padding:10px}
+.sf{margin-bottom:14px}.sf:last-child{margin-bottom:0}
+.sf-l{font-size:10px;font-weight:700;color:var(--text);margin-bottom:4px;display:flex;align-items:center;gap:4px}
+.sf-l svg{width:12px;height:12px;color:var(--text-muted)}
+.sf-d{font-size:9px;color:var(--text-muted);margin-bottom:5px;line-height:1.5}
+.sf-time{display:flex;align-items:center;gap:5px}
+.sf-tb{display:flex;align-items:center;background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--r-sm);padding:2px;transition:all var(--tr)}
+.sf-tb:focus-within{border-color:var(--accent)}
+.sf-tb input{width:38px;background:transparent;border:none;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:700;text-align:center;padding:7px 3px;outline:none}
+.sf-tb input::placeholder{color:var(--text-muted);font-weight:400;font-size:12px;font-family:'Inter',sans-serif}
+.sf-tb .colon{color:var(--text-muted);font-size:14px;font-weight:700;padding:0 2px}
+.tariff-row{display:flex;gap:5px;margin-bottom:3px}
+.tariff-btn{flex:1;padding:10px;border-radius:var(--r-md);border:1px solid var(--border);background:var(--bg-elevated);color:var(--text-muted);font-size:10px;font-weight:600;font-family:inherit;cursor:pointer;transition:all var(--tr);text-align:center}
+.tariff-btn:hover{border-color:var(--border-hover)}.tariff-btn.on{border-color:var(--accent);background:var(--accent-glow);color:var(--accent)}
+.tariff-btn .ti{font-size:14px;display:block;margin-bottom:2px}
+.tariff-desc{font-size:8px;color:var(--text-muted);margin-bottom:6px}
+.fixed-row{display:none;margin-bottom:6px;gap:5px;align-items:center;padding:7px;background:var(--bg-elevated);border-radius:var(--r-sm);border:1px solid var(--border)}
+.fixed-row.on{display:flex}
+.fixed-row label{font-size:9px;color:var(--text-secondary);font-weight:600}
+.fixed-row .fh{font-size:8px;color:var(--text-muted);margin-left:auto}
+.fixed-row .fh span{color:var(--accent);font-weight:700}
+.si{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:14px}
+.si-c{background:var(--bg-elevated);border-radius:var(--r-sm);padding:10px}
+.si-c .lb{font-size:7px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:2px}
+.si-c .vl{font-size:12px;font-weight:700;font-family:'JetBrains Mono',monospace}.si-c .vl.ac{color:var(--success);font-size:14px}
+.mps{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.mps h3{font-size:9px;font-weight:700;color:var(--text-secondary);margin-bottom:5px;display:flex;align-items:center;gap:4px}
+.mps h3 svg{width:11px;height:11px}
+.cat-l{font-size:7px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;padding:3px 0 2px}
+.psl{max-height:200px;overflow-y:auto;display:flex;flex-direction:column;gap:2px}
+.psi{display:flex;align-items:center;justify-content:space-between;padding:5px 6px;background:var(--bg-elevated);border-radius:var(--r-xs);transition:background 0.15s}
+.psi:hover{background:var(--bg-hover)}
+.psi-l{flex:1;min-width:0;margin-right:5px}
+.psi-n{font-size:10px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.psi-p{font-size:8px;color:var(--text-muted)}
+.psi-a{display:flex;align-items:center;gap:2px}
+.sq{width:28px;height:28px;border-radius:4px;border:1px solid var(--border);background:var(--bg-surface);color:var(--text-secondary);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;font-family:inherit;transition:all 0.15s}
+.sq:hover{border-color:var(--accent);color:var(--accent)}
+.sq.rem{border-color:rgba(248,113,113,0.15);color:var(--danger)}.sq.rem:hover{background:var(--danger-bg)}
+.sq.add{border-color:var(--accent);color:var(--accent)}.sq.add:hover{background:var(--accent-glow)}
+.sqv{font-size:11px;font-weight:800;min-width:20px;text-align:center;color:var(--text-secondary)}
+.sqv.on{color:var(--accent)}
+.apl{max-height:200px;overflow-y:auto;display:flex;flex-direction:column;gap:2px}
+.apc{display:flex;align-items:center;justify-content:space-between;padding:5px 6px;background:var(--bg-elevated);border-radius:var(--r-xs)}
+.apc .info{flex:1;min-width:0}
+.apc .nm{font-size:10px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.apc .dt{font-size:8px;color:var(--text-muted)}
+.apc .tot{font-size:10px;font-weight:700;color:var(--accent);margin-right:5px}
+.ap-rm{width:18px;height:18px;border-radius:3px;border:none;background:var(--danger-bg);color:var(--danger);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.15s}
+.ap-rm:hover{background:rgba(248,113,113,0.2)}.ap-rm svg{width:9px;height:9px}
+.npm{text-align:center;padding:10px;color:var(--text-muted);font-size:9px}
+.acp{margin-top:5px;display:flex;gap:3px}
+.acp input{flex:1;padding:5px 7px;border-radius:var(--r-xs);border:1px solid var(--border);background:var(--bg-elevated);color:var(--text);font-size:10px;font-weight:500;font-family:inherit;outline:none}
+.acp input:focus{border-color:var(--accent)}.acp input::placeholder{color:var(--text-muted)}
+.payment-calc{background:var(--bg-elevated);border-radius:var(--r-md);padding:12px;margin-top:10px;border:1px solid var(--border)}
+.payment-calc .title{font-size:9px;font-weight:700;color:var(--text-muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px}
+.payment-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.payment-row:last-child{margin-bottom:0;padding-top:6px;border-top:1px solid var(--border)}
+.payment-row label{font-size:10px;font-weight:600;color:var(--text-secondary)}
+.payment-row input{width:100px;padding:6px 8px;border-radius:var(--r-sm);border:1px solid var(--border);background:var(--bg-card);color:var(--text);font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;text-align:right;outline:none}
+.payment-row input:focus{border-color:var(--accent)}
+.payment-row .change{color:var(--warning);font-size:16px;font-weight:800}
+.payment-row .change.negative{color:var(--danger)}
+.mt{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--border)}
+.mt .lb{font-size:12px;font-weight:700}.mt .vl{font-size:18px;font-weight:900;color:var(--success);font-family:'JetBrains Mono',monospace}
+.wh-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:6px}
+.wh-hdr h2{font-size:14px;font-weight:700}
+.wh-act{display:flex;align-items:center;gap:5px}
+.sa-wrap{display:flex;align-items:center;gap:3px;font-size:9px;color:var(--text-secondary);cursor:pointer}
+.sa-wrap input{cursor:pointer;accent-color:var(--accent);width:11px;height:11px}
+.wh-tabs{display:flex;gap:2px;margin-bottom:10px;background:var(--bg-elevated);border-radius:var(--r-sm);padding:2px}
+.wh-t{flex:1;padding:6px;border:none;border-radius:var(--r-xs);background:transparent;color:var(--text-muted);font-size:9px;font-weight:600;font-family:inherit;cursor:pointer;transition:all var(--tr)}
+.wh-t.on{background:var(--bg-hover);color:var(--text)}
+.add-row{display:flex;gap:5px;margin-bottom:10px}
+.add-row input{flex:1;padding:8px 10px;border-radius:var(--r-sm);border:1px solid var(--border);background:var(--bg-elevated);color:var(--text);font-size:11px;font-weight:500;font-family:inherit;outline:none;transition:border-color var(--tr)}
+.add-row input:focus{border-color:var(--accent)}
+.add-row input::placeholder{color:var(--text-muted)}
+.add-row select{padding:8px 10px;border-radius:var(--r-sm);border:1px solid var(--border);background:var(--bg-elevated);color:var(--text);font-size:11px;font-weight:500;font-family:inherit;outline:none;cursor:pointer}
+.add-row select option{background:var(--bg-card)}
+.wh-tbl{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden}
+.wh-cat{display:flex;align-items:center;gap:4px;padding:7px 10px;background:var(--bg-elevated);font-size:8px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;border-bottom:1px solid var(--border)}
+.wh-cat svg{width:9px;height:9px}
+.wh-th{display:grid;grid-template-columns:22px 2fr 1fr 32px;padding:6px 8px;background:var(--bg-elevated);font-size:7px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;border-bottom:1px solid var(--border)}
+.wh-tr{display:grid;grid-template-columns:22px 2fr 1fr 32px;padding:6px 8px;align-items:center;border-bottom:1px solid var(--border);transition:background 0.15s}
+.wh-tr:last-child{border-bottom:none}.wh-tr:hover{background:var(--bg-elevated)}
+.wh-tr .nm{font-size:11px;font-weight:500}.wh-tr .pr{font-size:11px;font-weight:700;color:var(--text-secondary)}
+.wh-tr .act{display:flex;justify-content:center}
+.wh-cb{accent-color:var(--accent);cursor:pointer;width:10px;height:10px}
+.wh-del{width:20px;height:20px;border-radius:var(--r-xs);border:none;background:var(--danger-bg);color:var(--danger);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.15s}
+.wh-del:hover{background:rgba(248,113,113,0.2)}.wh-del svg{width:8px;height:8px}
+.rpt-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:6px}
+.rpt-hdr h2{font-size:14px;font-weight:700}
+.rpt-act{display:flex;gap:5px;flex-wrap:wrap}
+.exp-btn{padding:5px 8px;border-radius:var(--r-sm);border:1px solid var(--border);background:var(--bg-elevated);color:var(--text-secondary);font-size:9px;font-weight:600;font-family:inherit;cursor:pointer;display:flex;align-items:center;gap:3px;transition:all var(--tr)}
+.exp-btn:hover{border-color:var(--accent);color:var(--accent)}.exp-btn svg{width:9px;height:9px}
+.rpt-sm{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.sm-c{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-lg);padding:14px}
+.sm-c .lb{font-size:7px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:3px}
+.sm-c .vl{font-size:18px;font-weight:900;font-family:'JetBrains Mono',monospace}
+.sm-c .vl.ac{color:var(--accent)}.sm-c .vl.sc{color:var(--success)}.sm-c .vl.wn{color:var(--warning)}
+.rpt-wrap{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-lg);overflow-x:auto;margin-bottom:12px}
+.rpt-tbl{width:100%;border-collapse:collapse;min-width:720px}
+.rpt-tbl th{padding:7px 8px;text-align:left;font-size:7px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;background:var(--bg-elevated);border-bottom:1px solid var(--border)}
+.rpt-tbl td{padding:7px 8px;font-size:10px;border-bottom:1px solid var(--border)}
+.rpt-tbl tr:last-child td{border-bottom:none}.rpt-tbl tr:hover td{background:var(--bg-elevated)}
+.rpt-section-header td{background:var(--bg-elevated);font-weight:700;font-size:10px;padding:10px 8px;text-transform:uppercase;letter-spacing:0.5px}
+.rpt-section-header.vip td{background:var(--gold-bg);color:var(--gold)}
+.rpt-section-header.eco td{background:var(--green-bg);color:var(--green)}
+.rpt-divider td{height:2px;background:var(--border);padding:0}
+.rt-b{display:inline-flex;padding:2px 5px;border-radius:var(--r-xs);font-size:8px;font-weight:700}
+.rt-b.vip{background:var(--gold-bg);color:var(--gold)}.rt-b.eco{background:var(--green-bg);color:var(--green)}
+.row-btns{display:flex;gap:2px}
+.rb{width:20px;height:20px;border-radius:var(--r-xs);border:none;background:var(--accent-glow);color:var(--accent);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.15s}
+.rb:hover{background:rgba(124,124,156,0.15)}.rb svg{width:9px;height:9px}
+.rb.del{background:var(--danger-bg);color:var(--danger)}.rb.del:hover{background:rgba(248,113,113,0.2)}
+.no-data{text-align:center;padding:20px 14px;color:var(--text-muted);font-size:11px}
+.adm-sec{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-lg);padding:16px;margin-bottom:12px}
+.adm-sec h3{font-size:13px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:5px}
+.adm-sec h3 svg{width:13px;height:13px;color:var(--warning)}
+.awt{display:flex;gap:2px;margin-bottom:8px;background:var(--bg-elevated);border-radius:var(--r-sm);padding:2px}
+.awt-b{flex:1;padding:5px;border:none;border-radius:var(--r-xs);background:transparent;color:var(--text-muted);font-size:9px;font-weight:600;font-family:inherit;cursor:pointer;transition:all var(--tr)}
+.awt-b.on{background:var(--bg-hover);color:var(--text)}
+.adm-add{display:flex;gap:5px;margin-bottom:6px}
+.adm-add select{flex:2;padding:5px 6px;border-radius:var(--r-sm);border:1px solid var(--border);background:var(--bg-elevated);color:var(--text);font-size:10px;font-weight:500;font-family:inherit;outline:none;cursor:pointer}
+.adm-add select option{background:var(--bg-card)}
+.adm-add input{width:52px;padding:5px 6px;border-radius:var(--r-sm);border:1px solid var(--border);background:var(--bg-elevated);color:var(--text);font-size:10px;font-weight:700;font-family:inherit;outline:none;text-align:center}
+.adm-add input:focus{border-color:var(--accent)}
+.adm-tbl{width:100%;border-collapse:collapse;margin-bottom:10px}
+.adm-tbl th{padding:5px 6px;text-align:left;font-size:7px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.3px;background:var(--bg-elevated);border-bottom:1px solid var(--border)}
+.adm-tbl td{padding:5px 6px;font-size:10px;border-bottom:1px solid var(--border)}
+.adm-tbl tr:hover td{background:var(--bg-elevated)}
+.sal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.s-i{background:var(--bg-elevated);border-radius:var(--r-sm);padding:10px;text-align:center}
+.s-i .sl{font-size:7px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:2px}
+.s-i .sv{font-size:14px;font-weight:800;font-family:'JetBrains Mono',monospace}
+.s-i .sv.pos{color:var(--success)}.s-i .sv.neg{color:var(--danger)}.s-i .sv.ac{color:var(--accent)}
+.totals-row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.total-box{flex:1;min-width:200px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-lg);padding:14px;display:flex;flex-direction:column;gap:6px}
+.total-box.highlight{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent-glow)}
+.total-box .t-label{font-size:10px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.3px}
+.total-box .t-value{font-size:24px;font-weight:900;font-family:'JetBrains Mono',monospace}
+.total-box .t-value.green{color:var(--success)}
+.total-box .t-value.gold{color:var(--gold)}
+.total-box .t-value.accent{color:var(--accent)}
+.total-box .t-sub{font-size:9px;color:var(--text-muted)}
+.ef{display:flex;flex-direction:column;gap:5px}
+.e-row{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.efield label{display:block;font-size:7px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.3px;margin-bottom:2px}
+.efield input,.efield select{width:100%;padding:6px 7px;border-radius:var(--r-sm);border:1px solid var(--border);background:var(--bg-elevated);color:var(--text);font-size:11px;font-weight:600;font-family:inherit;outline:none}
+.efield input:focus,.efield select:focus{border-color:var(--accent)}
+.efield select option{background:var(--bg-card)}
+.epl{max-height:90px;overflow-y:auto;display:flex;flex-direction:column;gap:2px;margin-top:2px}
+.epr{display:flex;align-items:center;gap:3px;padding:3px 4px;background:var(--bg-elevated);border-radius:var(--r-xs)}
+.epr .en{flex:1;font-size:10px;font-weight:500}
+.epr .eq{width:52px;padding:2px 3px;border-radius:var(--r-xs);border:1px solid var(--border);background:var(--bg-hover);color:var(--text);font-size:10px;font-weight:700;font-family:inherit;outline:none;text-align:center}
+.epr .eq:focus{border-color:var(--accent)}
+.epr .erm{width:16px;height:16px;border:none;background:var(--danger-bg);color:var(--danger);border-radius:var(--r-xs);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.epr .erm:hover{background:rgba(248,113,113,0.2)}.epr .erm svg{width:8px;height:8px}
+.aep{display:flex;gap:3px;margin-top:2px}
+.aep select{flex:1;padding:4px 5px;border-radius:var(--r-xs);border:1px solid var(--border);background:var(--bg-elevated);color:var(--text);font-size:10px;font-family:inherit;outline:none}
+.aep select option{background:var(--bg-card)}
+.calc-history{position:absolute;top:60px;right:10px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-lg);padding:10px;min-width:200px;display:none;z-index:100;max-height:300px;overflow-y:auto}
+.calc-history.on{display:block}
+.calc-history .title{font-size:9px;font-weight:700;color:var(--text-muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px;display:flex;justify-content:space-between;align-items:center}
+.calc-history .clear{cursor:pointer;color:var(--danger);font-size:8px}
+.calc-history .item{padding:6px;background:var(--bg-elevated);border-radius:var(--r-xs);margin-bottom:4px;font-family:'JetBrains Mono',monospace;font-size:10px;cursor:pointer;transition:background 0.15s}
+.calc-history .item:hover{background:var(--bg-hover)}
+.calc-history .expr{color:var(--text-secondary);margin-bottom:2px}
+.calc-history .result{color:var(--success);font-weight:700}
+.save-ind{position:fixed;bottom:14px;right:14px;background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--r-md);padding:6px 12px;font-size:10px;font-weight:500;display:flex;align-items:center;gap:6px;opacity:0;transform:translateY(10px);transition:all 0.25s var(--ease);pointer-events:none;z-index:999;box-shadow:0 4px 20px rgba(0,0,0,0.3);max-width:280px}
+.save-ind.on{opacity:1;transform:translateY(0);pointer-events:auto}
+.save-ind.saving{border-color:var(--warning);color:var(--warning);animation:pulseSave 1.5s infinite}
+.save-ind.saved{border-color:var(--success);color:var(--success)}
+.save-ind.error{border-color:var(--danger);color:var(--danger);cursor:pointer;pointer-events:auto}
+.save-ind.error:hover{background:var(--danger-bg)}
+.save-ind .icon{width:14px;height:14px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.save-ind .icon svg{width:14px;height:14px}
+.save-ind .content{display:flex;flex-direction:column;gap:2px;min-width:0}
+.save-ind .title{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.save-ind .meta{font-size:8px;color:var(--text-muted);display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.save-ind .meta .dot{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:0.5}
+.save-ind .retry{font-size:8px;color:var(--accent);text-decoration:underline;cursor:pointer;margin-left:auto;flex-shrink:0}
+.save-ind .retry:hover{color:var(--accent-hover)}
+@keyframes pulseSave{0%,100%{opacity:1}50%{opacity:0.7}}
+.save-ind.saved .icon{animation:checkmark 0.3s ease-out}
+@keyframes checkmark{0%{transform:scale(0)}50%{transform:scale(1.2)}100%{transform:scale(1)}}
+.activity-dot{width:6px;height:6px;border-radius:50%;background:var(--success);animation:activityPulse 2s infinite}
+@keyframes activityPulse{0%,100%{opacity:1}50%{opacity:0.3}}
+.backup-btns{display:flex;gap:5px;margin-top:10px}
+.backup-btns .btn{flex:1}
+::-webkit-scrollbar{width:3px;height:3px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+@media(max-width:640px){
+.rooms{grid-template-columns:1fr}.rpt-sm,.sal-grid{grid-template-columns:1fr 1fr}.si{grid-template-columns:1fr 1fr}.mps,.e-row{grid-template-columns:1fr}
+.add-row,.adm-add,.acp{flex-direction:column}
+.nav-center{gap:1px}.nav-link{padding:6px 8px;font-size:10px}
+.nav-right .pill{display:none}
+.hero h1{font-size:20px}
+.sal-grid{grid-template-columns:1fr 1fr}
+.totals-row{flex-direction:column}
+.total-box{min-width:auto}
+.calc-wrap{max-width:100%}
+}
+</style>
+</head>
+<body>
+<div class="login-bg" id="loginScreen">
+<div class="login-card">
+<div class="login-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15" cy="11" r="1"/><circle cx="17" cy="13" r="1"/></svg></div>
+<h2>GameZone</h2>
+<p>Введите данные для начала смены</p>
+<input type="text" class="login-inp" id="loginName" placeholder="Ваше имя" maxlength="30" autocomplete="off">
+<input type="number" class="login-inp" id="loginSalary" placeholder="ЗП за смену (₽)" min="0" value="1200" autocomplete="off">
+<button class="login-submit" onclick="doLogin()">Начать смену</button>
+</div>
+</div>
+<div id="app" style="display:none">
+<nav class="navbar">
+<div class="navbar-inner">
+<a class="logo" href="#"><div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15" cy="11" r="1"/><circle cx="17" cy="13" r="1"/></svg></div><div class="logo-text">Game<span>Zone</span></div></a>
+<div class="nav-center">
+<button class="nav-link active" onclick="switchP('rooms')" id="navRooms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Комнаты</button>
+<button class="nav-link" onclick="switchP('calc')" id="navCalc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="10" y2="10"/><line x1="14" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="14" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="16" y2="18"/></svg>Калькулятор</button>
+<button class="nav-link" onclick="switchP('wh')" id="navWh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>Склад</button>
+<button class="nav-link" onclick="switchP('rpt')" id="navRpt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>Отчёт</button>
+</div>
+<div class="nav-right">
+<div class="pill"><span class="activity-dot"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span id="adminDisplay"></span></div>
+<button class="btn-logout" onclick="doLogout()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
+<div class="dropdown-wrap"><button class="btn-icon" onclick="toggleTD()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></button>
+<div class="dropdown" id="themeDD">
+<button class="dropdown-item" onclick="setTheme('default',this)"><span class="dropdown-dot" style="background:#7c7c9c"></span>По умолчанию</button>
+<button class="dropdown-item" onclick="setTheme('obsidian',this)"><span class="dropdown-dot" style="background:#c9a84c"></span>Обсидиан</button>
+<button class="dropdown-item" onclick="setTheme('navy',this)"><span class="dropdown-dot" style="background:#4a8aaa"></span>Тёмно-синяя</button>
+<button class="dropdown-item" onclick="setTheme('charcoal',this)"><span class="dropdown-dot" style="background:#6a9a80"></span>Угольная</button>
+<button class="dropdown-item active" onclick="setTheme('blue',this)"><span class="dropdown-dot on" style="background:#3b82f6"></span>Синяя</button>
+<button class="dropdown-item" onclick="setTheme('green',this)"><span class="dropdown-dot" style="background:#22c55e"></span>Зелёная</button>
+<button class="dropdown-item" onclick="setTheme('red',this)"><span class="dropdown-dot" style="background:#ef4444"></span>Красная</button>
+<button class="dropdown-item" onclick="setTheme('slate',this)"><span class="dropdown-dot" style="background:#94a3b8"></span>Серая</button>
+</div>
+</div>
+</div>
+</div>
+</nav>
+<div class="wrapper">
+<div class="page on" id="pageRooms">
+<div class="hero"><h1>Управление клубом</h1><p>Контроль сессий, расчёт стоимости и учёт товаров</p></div>
+<div class="rooms" id="roomsGrid"></div>
+</div>
+<div class="page" id="pageCalc">
+<div class="hero"><h1>Калькулятор</h1><p>Расчёт стоимости сессий и быстрые вычисления</p></div>
+<div class="calc-wrap">
+<div class="toggle-group" id="calcTabToggle">
+<button class="toggle-btn on" onclick="setCalcTab('room',this)">Комнаты</button>
+<button class="toggle-btn" onclick="setCalcTab('basic',this)">Обычный</button>
+</div>
+<div id="calcRoom">
+<div class="panel">
+<div class="panel-title">Режим ввода</div>
+<div class="toggle-group">
+<button class="toggle-btn on" onclick="setCM('time',this)">По времени</button>
+<button class="toggle-btn" onclick="setCM('clock',this)">Начало / Конец</button>
+</div>
+<div id="cmTime">
+<div class="panel-title">Сыгранное время</div>
+<div class="time-row">
+<div class="time-box"><input type="number" id="cH" placeholder="1" min="0" max="12" oninput="autoNext(this,'cM')"><span class="unit">ч</span></div>
+<div class="time-box"><input type="number" id="cM" placeholder="30" min="0" max="59" oninput="autoNext(this,null)"><span class="unit">мин</span></div>
+</div>
+<div class="hint">Введите сколько времени сыграли</div>
+</div>
+<div id="cmClock" style="display:none">
+<div class="panel-title">Начало</div>
+<div class="time-row">
+<div class="time-box"><input type="number" id="cSH" placeholder="14" min="0" max="23" oninput="autoNext(this,'cSM')"><span class="unit">ч</span></div>
+<div class="time-box"><input type="number" id="cSM" placeholder="00" min="0" max="59" oninput="autoNext(this,'cEH')"><span class="unit">мин</span></div>
+</div>
+<div class="panel-title" style="margin-top:10px">Конец</div>
+<div class="time-row">
+<div class="time-box"><input type="number" id="cEH" placeholder="16" min="0" max="23" oninput="autoNext(this,'cEM')"><span class="unit">ч</span></div>
+<div class="time-box"><input type="number" id="cEM" placeholder="30" min="0" max="59" oninput="autoNext(this,null)"><span class="unit">мин</span></div>
+</div>
+</div>
+<div class="panel-title" style="margin-top:10px">Тип комнаты</div>
+<div class="room-opts">
+<button class="room-opt v-on" id="cVip" onclick="setCR('vip')"> VIP · 600 ₽/ч</button>
+<button class="room-opt" id="cEco" onclick="setCR('eco')"> Эконом · 400 ₽/ч</button>
+</div>
+</div>
+<button class="btn btn-p" style="width:100%;padding:14px;font-size:14px;margin-bottom:12px" onclick="calc()">Рассчитать</button>
+<div class="result-card" id="cResult">
+<div class="res-head"><div class="res-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><div><h3>Расчёт готов</h3><p id="crSub">VIP комната</p></div></div>
+<div class="res-rows">
+<div class="res-row"><span class="l">Сыграно</span><span class="v" id="crP">—</span></div>
+<div class="res-row"><span class="l">Округление</span><span class="v" id="crR" style="color:var(--accent)">—</span></div>
+<div class="res-row"><span class="l">Оплачивается</span><span class="v hl" id="crRR">—</span></div>
+<div class="res-row"><span class="l">Тариф</span><span class="v" id="crT">—</span></div>
+</div>
+<div class="res-total"><span class="l">Итого</span><span class="v" id="crTot">0 ₽</span></div>
+<div class="rules"><p><span>0–19 мин</span> → 0ч · <span>20–39 мин</span> → +30мин · <span>40–59 мин</span> → +1ч</p></div>
+</div>
+</div>
+<div id="calcBasic" style="display:none">
+<div class="basic-calc" style="position:relative">
+<div class="bc-display"><div class="bc-expr" id="bcExpr"></div><div class="bc-res" id="bcResult">0</div></div>
+<div class="bc-grid">
+<button type="button" class="bc-btn fn" onclick="bcClear()">C</button><button type="button" class="bc-btn fn" onclick="bcBack()">⌫</button><button type="button" class="bc-btn fn" onclick="bcInput('%')">%</button><button type="button" class="bc-btn op" onclick="bcInput('÷')">÷</button>
+<button type="button" class="bc-btn" onclick="bcInput('7')">7</button><button type="button" class="bc-btn" onclick="bcInput('8')">8</button><button type="button" class="bc-btn" onclick="bcInput('9')">9</button><button type="button" class="bc-btn op" onclick="bcInput('×')">×</button>
+<button type="button" class="bc-btn" onclick="bcInput('4')">4</button><button type="button" class="bc-btn" onclick="bcInput('5')">5</button><button type="button" class="bc-btn" onclick="bcInput('6')">6</button><button type="button" class="bc-btn op" onclick="bcInput('−')">−</button>
+<button type="button" class="bc-btn" onclick="bcInput('1')">1</button><button type="button" class="bc-btn" onclick="bcInput('2')">2</button><button type="button" class="bc-btn" onclick="bcInput('3')">3</button><button type="button" class="bc-btn op" onclick="bcInput('+')">+</button>
+<button type="button" class="bc-btn zero" onclick="bcInput('0')">0</button><button type="button" class="bc-btn" onclick="bcInput('.')">.</button><button type="button" class="bc-btn eq" onclick="bcEquals()">=</button>
+</div>
+<button class="btn-icon" style="position:absolute;top:8px;left:8px;width:24px;height:24px" onclick="toggleCalcHistory()" title="История"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></button>
+<div class="calc-history" id="calcHistory">
+<div class="title">История <span class="clear" onclick="clearCalcHistory()">Очистить</span></div>
+<div id="calcHistoryList"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="page" id="pageWh">
+<div class="hero"><h1>Склад товаров</h1><p>Управление товарами для клиентов и администратора</p></div>
+<div class="wh-hdr"><h2></h2><div class="wh-act"><label class="sa-wrap"><input type="checkbox" id="saCheck" onchange="toggleSA()"> Выбрать</label><button class="btn btn-d btn-sm" id="mDel" onclick="delSelected()" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><span id="delCt">0</span></button></div></div>
+<div class="wh-tabs"><button class="wh-t on" onclick="switchWT('client',this)">Склад клиентов</button><button class="wh-t" onclick="switchWT('admin',this)">Склад админа</button></div>
+<div class="add-row"><input type="text" id="nPName" placeholder="Название"><input type="number" id="nPPrice" placeholder="₽" min="0" style="max-width:70px"><select id="nPCat"><option value="drink">Напиток</option><option value="snack">Закуска</option></select><button type="button" class="btn btn-p" onclick="addP()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button></div>
+<div class="wh-tbl"><div id="whContent"></div></div>
+</div>
+<div class="page" id="pageRpt">
+<div class="hero"><h1>Отчёт за смену</h1><p>Статистика и экспорт данных</p></div>
+<div class="rpt-hdr"><h2></h2><div class="rpt-act"><button type="button" class="btn btn-w btn-sm" onclick="clearAll()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Очистить</button><button type="button" class="exp-btn" onclick="expTXT()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>TXT</button><button type="button" class="exp-btn" onclick="expCSV()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>CSV</button></div></div>
+<div class="rpt-sm" id="rptSm"></div>
+<div class="rpt-wrap"><table class="rpt-tbl"><thead><tr><th>Комната</th><th>Начало</th><th>Конец</th><th>Длительность</th><th>Товары</th><th>За время</th><th>За товары</th><th>Итого</th><th style="width:46px"></th></tr></thead><tbody id="rptBody"></tbody></table></div>
+<div id="rptEmpty" class="no-data" style="display:none">Нет завершённых сессий</div>
+<div class="totals-row" id="totalsRow" style="display:none"></div>
+<div class="adm-sec"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Админ — покупки и ЗП</h3>
+<div class="awt"><button type="button" class="awt-b on" onclick="switchAW('client',this)">Склад клиентов</button><button type="button" class="awt-b" onclick="switchAW('admin',this)">Склад админа</button></div>
+<div class="adm-add"><select id="admPS"><option value="">Выберите...</option></select><input type="number" id="admPQ" value="1" min="1" max="99"><button type="button" class="btn btn-sm btn-p" onclick="addAP()">+</button></div>
+<table class="adm-tbl"><thead><tr><th>Товар</th><th>Кол-во</th><th>Цена</th><th>Сумма</th><th style="width:26px"></th></tr></thead><tbody id="admPB"></tbody></table>
+<div class="sal-grid" id="salGrid">
+<div class="s-i"><div class="sl">ЗП</div><div class="sv ac" id="sBase">1200 ₽</div></div>
+<div class="s-i"><div class="sl">Куплено</div><div class="sv neg" id="sBuy">0 ₽</div></div>
+<div class="s-i"><div class="sl">Остаток</div><div class="sv pos" id="sRem">1200 ₽</div></div>
+<div class="s-i"><div class="sl">Итого</div><div class="sv" id="sTot">0 ₽</div></div>
+</div>
+<div class="backup-btns">
+<button type="button" class="btn btn-g btn-sm" onclick="backupData()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Скачать копию</button>
+<button type="button" class="btn btn-g btn-sm" onclick="document.getElementById('restoreFile').click()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>Загрузить копию</button>
+<input type="file" id="restoreFile" accept=".json" style="display:none" onchange="restoreData(event)">
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="modal-bg" id="modalOverlay"><div class="modal" id="roomModal"><div class="modal-hdr"><h2 id="mTitle">Комната</h2><button type="button" class="modal-x" onclick="closeModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div><div class="modal-body" id="mBody"></div><div class="modal-ftr" id="mFtr"></div></div></div>
+<div class="modal-bg" id="editOverlay"><div class="modal"><div class="modal-hdr"><h2 id="eTitle">Редактирование</h2><button type="button" class="modal-x" onclick="closeEdit()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div><div class="modal-body" id="eBody"></div><div class="modal-ftr" id="eFtr"></div></div></div>
+<div class="save-ind" id="saveInd">
+<span class="icon" id="saveIcon"></span>
+<div class="content">
+<span class="title" id="saveTitle">Сохранение...</span>
+<span class="meta" id="saveMeta">
+<span id="saveWhat">данные</span>
+<span class="dot"></span>
+<span id="saveTime">--:--</span>
+</span>
+</div>
+<span class="retry" id="saveRetry" style="display:none">Повторить</span>
+</div>
+<script>
+var DEFAULT_DRINKS = [
+{name:'Адреналин',price:100},{name:'Болд Б',price:150},{name:'Болд М',price:100},{name:'Вода',price:50},{name:'Вода Лайм',price:60},{name:'Исаев',price:200},{name:'Кинза',price:100},{name:'Кола',price:100},{name:'Лит',price:120},{name:'Маджито',price:100},{name:'Пепси',price:100},{name:'Редбул',price:170},{name:'Речь',price:150},{name:'Стом',price:150},{name:'Стом М',price:100}
+];
+var DEFAULT_SNACKS = [
+{name:'Баунти',price:100},{name:'Баунти Б',price:150},{name:'Лайс',price:70},{name:'Лайс Б',price:100},{name:'Лайс ИЗПЕЧИ',price:150},{name:'Малторез',price:150},{name:'Марс',price:100},{name:'Ммд',price:100},{name:'Палочки',price:150},{name:'Пикниие',price:100},{name:'Принг',price:170},{name:'Твикс',price:100}
+];
+var DR=[{id:'vip1',name:'VIP Комната 1',type:'vip',rate:600,status:'free',session:null},{id:'vip2',name:'VIP Комната 2',type:'vip',rate:600,status:'free',session:null},{id:'eco1',name:'Эконом Комната 1',type:'eco',rate:400,status:'free',session:null},{id:'eco2',name:'Эконом Комната 2',type:'eco',rate:400,status:'free',session:null},{id:'eco3',name:'Эконом Комната 3',type:'eco',rate:400,status:'free',session:null}];
+var DW=[];
+var DAW=[
+{id:101,name:'Адраналин',price:50,category:'drink'},{id:102,name:'Исаев',price:120,category:'drink'},{id:103,name:'Кинза',price:50,category:'drink'},{id:104,name:'Махито',price:50,category:'drink'},{id:105,name:'Палпи',price:50,category:'drink'},{id:106,name:'Пепси',price:50,category:'drink'},{id:107,name:'РедБул',price:90,category:'drink'},{id:108,name:'Стом',price:90,category:'drink'},{id:109,name:'Лейс Б',price:50,category:'snack'},{id:110,name:'Лейс ИЗПЕЧИ',price:90,category:'snack'},{id:111,name:'Лейс М',price:30,category:'snack'},{id:112,name:'Малтозере',price:90,category:'snack'},{id:113,name:'Марс',price:50,category:'snack'},{id:114,name:'ММД',price:50,category:'snack'},{id:115,name:'Пикник',price:50,category:'snack'},{id:116,name:'Прингалс',price:90,category:'snack'},{id:117,name:'Сникерс',price:50,category:'snack'},{id:118,name:'Твикс',price:50,category:'snack'}
+];
+var rooms,wh,aw,np,nap,cs,an,as,ap;
+var cmr=null,ti=null,sp=new Set(),awt='client',cwt='client',ei=null;
+var cm='time',cr='vip';
+var calcTab='room';
+var bcCurrent='0',bcPrev='',bcOp='',bcNewNum=true;
+var calcHistory=JSON.parse(localStorage.getItem('gz_calcHistory')||'[]');
+var productScrollPos={};
+var autoSaveTimer=null;
+
+function getElapsedMs(r, now) {
+  if (!r.session) return 0;
+  var s = r.session;
+  var base = now - s.startTime;
+  var paused = s.totalPausedMs || 0;
+  if (s.isPaused && s.pauseStart) paused += now - s.pauseStart;
+  return Math.max(0, base - paused);
+}
+function getElapsedMin(r, now) {
+  return Math.floor(getElapsedMs(r, now) / 60000);
+}
+function getEndTime(r) {
+  if (!r.session || !r.session.fixedMinutes) return null;
+  var endMs = r.session.startTime + (r.session.fixedMinutes * 60000);
+  return new Date(endMs);
+}
+var saveTimeout = null;
+var lastSaveTime = null;
+var saveQueue = [];
+var SAVE_ICONS = {
+saving: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>',
+saved: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+error: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>'
+};
+function showSaveIndicator(status, what, message) {
+var el = document.getElementById('saveInd');
+var icon = document.getElementById('saveIcon');
+var title = document.getElementById('saveTitle');
+var whatEl = document.getElementById('saveWhat');
+var timeEl = document.getElementById('saveTime');
+var retry = document.getElementById('saveRetry');
+var meta = document.getElementById('saveMeta');
+if (lastSaveTime) {
+var t = new Date(lastSaveTime);
+timeEl.textContent = String(t.getHours()).padStart(2,'0') + ':' + String(t.getMinutes()).padStart(2,'0');
+}
+el.className = 'save-ind on ' + status;
+icon.innerHTML = SAVE_ICONS[status] || '';
+title.textContent = message || (status === 'saving' ? 'Сохранение...' : status === 'saved' ? '✓ Сохранено' : 'Ошибка сохранения');
+whatEl.textContent = what || 'данные';
+retry.style.display = (status === 'error') ? 'inline' : 'none';
+meta.style.display = (status === 'error') ? 'none' : 'flex';
+retry.onclick = function() {
+if (saveQueue.length > 0) {
+retrySave();
+}
+};
+if (status === 'saved' && saveTimeout) clearTimeout(saveTimeout);
+if (status === 'saved') {
+saveTimeout = setTimeout(function() {
+el.classList.remove('on');
+}, 1800);
+}
+}
+function save() {
+showSaveIndicator('saving', 'все данные', 'Сохранение...');
+try {
+localStorage.setItem(gk('rooms'), JSON.stringify(rooms));
+localStorage.setItem(gk('wh'), JSON.stringify(wh));
+localStorage.setItem(gk('aw'), JSON.stringify(aw));
+localStorage.setItem(gk('sessions'), JSON.stringify(cs));
+localStorage.setItem(gk('np'), np.toString());
+localStorage.setItem(gk('nap'), nap.toString());
+localStorage.setItem(gk('ap'), JSON.stringify(ap));
+localStorage.setItem(gk('salary'), as.toString());
+lastSaveTime = Date.now();
+showSaveIndicator('saved', 'все данные', '✓ Сохранено');
+saveQueue = [];
+} catch (e) {
+console.error('Save error:', e);
+saveQueue.push({rooms: JSON.parse(JSON.stringify(rooms)), wh: JSON.parse(JSON.stringify(wh)), cs: JSON.parse(JSON.stringify(cs))});
+showSaveIndicator('error', 'данные', 'Не удалось сохранить');
+}
+}
+function retrySave() {
+if (saveQueue.length === 0) return;
+showSaveIndicator('saving', 'очередь', 'Повтор...');
+try {
+var last = saveQueue[saveQueue.length - 1];
+localStorage.setItem(gk('rooms'), JSON.stringify(last.rooms));
+localStorage.setItem(gk('wh'), JSON.stringify(last.wh));
+localStorage.setItem(gk('sessions'), JSON.stringify(last.cs));
+saveQueue = [];
+lastSaveTime = Date.now();
+showSaveIndicator('saved', 'восстановлено', '✓ Восстановлено');
+} catch (e) {
+showSaveIndicator('error', 'очередь', 'Повтор не удался');
+}
+}
+function showSaveWhat(what) {
+var labels = {
+'rooms': 'комнаты',
+'wh': 'склад',
+'aw': 'админ-склад',
+'sessions': 'сессии',
+'settings': 'настройки',
+'salary': 'ЗП',
+'products': 'товары'
+};
+return labels[what] || what;
+}
+function savePart(what) {
+showSaveIndicator('saving', showSaveWhat(what), 'Сохранение...');
+try {
+if (what === 'rooms') localStorage.setItem(gk('rooms'), JSON.stringify(rooms));
+if (what === 'wh') localStorage.setItem(gk('wh'), JSON.stringify(wh));
+if (what === 'aw') localStorage.setItem(gk('aw'), JSON.stringify(aw));
+if (what === 'sessions') localStorage.setItem(gk('sessions'), JSON.stringify(cs));
+if (what === 'settings') {
+localStorage.setItem(gk('np'), np.toString());
+localStorage.setItem(gk('nap'), nap.toString());
+}
+if (what === 'salary') localStorage.setItem(gk('salary'), as.toString());
+if (what === 'products') localStorage.setItem(gk('ap'), JSON.stringify(ap));
+lastSaveTime = Date.now();
+showSaveIndicator('saved', showSaveWhat(what), '✓ Сохранено');
+saveQueue = [];
+} catch (e) {
+console.error('Partial save error:', what, e);
+saveQueue.push({type: what, data: what === 'rooms' ? JSON.parse(JSON.stringify(rooms)) : null});
+showSaveIndicator('error', showSaveWhat(what), 'Ошибка');
+}
+}
+function gk(k){return 'gz_'+an+'_'+k}
+function load(){
+try{
+var r=localStorage.getItem(gk('rooms')),w=localStorage.getItem(gk('wh')),aw2=localStorage.getItem(gk('aw')),s=localStorage.getItem(gk('sessions')),n=localStorage.getItem(gk('np')),an2=localStorage.getItem(gk('nap')),ap2=localStorage.getItem(gk('ap')),sal=localStorage.getItem(gk('salary'));
+rooms=r?JSON.parse(r):JSON.parse(JSON.stringify(DR));
+if(w){
+wh=JSON.parse(w);
+}else{
+wh=[];
+var id=1;
+DEFAULT_DRINKS.forEach(function(d){wh.push({id:id++,name:d.name,price:d.price,category:'drink'});});
+DEFAULT_SNACKS.forEach(function(s){wh.push({id:id++,name:s.name,price:s.price,category:'snack'});});
+}
+aw=aw2?JSON.parse(aw2):JSON.parse(JSON.stringify(DAW));
+cs=s?JSON.parse(s):[];
+np=n?parseInt(n):(DEFAULT_DRINKS.length+DEFAULT_SNACKS.length+1);
+nap=an2?parseInt(an2):200;
+ap=ap2?JSON.parse(ap2):[];
+as=sal?parseInt(sal):1200
+}catch(e){
+rooms=JSON.parse(JSON.stringify(DR));
+wh=[];
+var id=1;
+DEFAULT_DRINKS.forEach(function(d){wh.push({id:id++,name:d.name,price:d.price,category:'drink'});});
+DEFAULT_SNACKS.forEach(function(s){wh.push({id:id++,name:s.name,price:s.price,category:'snack'});});
+aw=JSON.parse(JSON.stringify(DAW));
+cs=[];
+np=DEFAULT_DRINKS.length+DEFAULT_SNACKS.length+1;
+nap=200;
+ap=[];
+as=1200
+}
+}
+function doLogin(){var n=document.getElementById('loginName').value.trim(),si=document.getElementById('loginSalary').value,s=si?parseInt(si):1200;if(!n){alert('Введите имя');return}if(!s||s<0){alert('Укажите ЗП');return}an=n;as=s;localStorage.setItem('gz_currentAdmin',n);localStorage.setItem('gz_currentSalary',s.toString());document.getElementById('loginScreen').style.display='none';document.getElementById('app').style.display='block';document.getElementById('adminDisplay').textContent=n;load();renderR();renderW();renderP();renderAP();renderAPS();startT();startAutoSave();savePart('settings')}
+function doLogout(){if(!confirm('Завершить смену?'))return;rooms.forEach(function(r){if(r.status==='active'&&r.session){var now=Date.now(),tp=cto(r,now),pp=r.session.products?r.session.products.reduce(function(s,p){return s+p.price*p.qty},0):0,tm=getElapsedMin(r,now);cs.unshift({id:Date.now()+Math.random(),rn:r.name,rt:r.type,rr:r.rate,st:r.session.startTime,et:now,dur:tm,tf:r.session.tariff,prod:r.session.products?r.session.products.map(function(p){return{nm:p.name,qty:p.qty,pr:p.price,tot:p.price*p.qty}}):[],tp:Math.round(tp),pp:pp,total:Math.round(tp)+pp,adm:an})}r.status='free';r.session=null});save();an=null;as=null;localStorage.removeItem('gz_currentAdmin');document.getElementById('loginScreen').style.display='flex';document.getElementById('app').style.display='none';document.getElementById('loginName').value='';if(ti)clearInterval(ti);if(autoSaveTimer)clearInterval(autoSaveTimer)}
+document.getElementById('loginName').addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('loginSalary').focus()});
+document.getElementById('loginSalary').addEventListener('keydown',function(e){if(e.key==='Enter')doLogin()});
+(function(){var s=localStorage.getItem('gz_currentAdmin'),sl=localStorage.getItem('gz_currentSalary');if(s){an=s;as=sl?parseInt(sl):1200;document.getElementById('loginScreen').style.display='none';document.getElementById('app').style.display='block';document.getElementById('adminDisplay').textContent=s;load();if(sl)as=parseInt(sl);renderR();renderW();renderP();renderAP();renderAPS();startT();startAutoSave()}})();
+function startAutoSave(){
+if(autoSaveTimer)clearInterval(autoSaveTimer);
+autoSaveTimer=setInterval(function(){
+if(an){save()}
+},30000);
+}
+function toggleTD(){document.getElementById('themeDD').classList.toggle('open')}
+function setTheme(t,btn){if(t==='default')document.body.removeAttribute('data-theme');else document.body.setAttribute('data-theme',t);document.querySelectorAll('.dropdown-item').forEach(function(o){o.classList.remove('active')});document.querySelectorAll('.dropdown-dot').forEach(function(d){d.classList.remove('on')});if(btn){btn.classList.add('active');btn.querySelector('.dropdown-dot').classList.add('on')}document.getElementById('themeDD').classList.remove('open');savePart('settings')}
+document.addEventListener('click',function(e){if(!e.target.closest('.dropdown-wrap'))document.getElementById('themeDD').classList.remove('open')});
+function switchP(p){document.querySelectorAll('.page').forEach(function(x){x.classList.remove('on')});document.querySelectorAll('.nav-link').forEach(function(x){x.classList.remove('active')});var pages={rooms:'pageRooms',calc:'pageCalc',wh:'pageWh',rpt:'pageRpt'};document.getElementById(pages[p]).classList.add('on');var navIds={rooms:'navRooms',calc:'navCalc',wh:'navWh',rpt:'navRpt'};document.getElementById(navIds[p]).classList.add('active');if(p==='rpt'){renderP();renderAP();renderAPS()}}
+
+function renderR(){
+var g=document.getElementById('roomsGrid');
+g.innerHTML='';
+rooms.forEach(function(r){
+var c=document.createElement('div');
+c.className='room-card type-'+r.type+(r.status==='active'?' active':'');
+var v=r.type==='vip';
+var isActive=r.status==='active';
+var statusHtml='';
+if(isActive){
+var isP=r.session.isPaused;
+statusHtml='<span class="status '+(isP?'paused':'live')+'"><span class="dot"></span>'+(isP?'Пауза':'Занята')+'</span>';
+}else{statusHtml='<span class="status"><span class="dot"></span>Свободна</span>'}
+
+var endTimeHtml='';
+if(isActive && r.session && r.session.tariff==='fixed' && r.session.fixedMinutes){
+var endTime=getEndTime(r);
+if(endTime){
+var endStr=String(endTime.getHours()).padStart(2,'0')+':'+String(endTime.getMinutes()).padStart(2,'0');
+endTimeHtml='<div class="room-end on" id="end_'+r.id+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Окончание: '+endStr+'</div>';
+}
+}
+
+c.innerHTML='<div class="room-accent '+r.type+'"></div><div class="room-body"><div class="room-top"><span class="tag '+r.type+'">'+(v?'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> VIP':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/></svg> Эконом')+'</span>'+statusHtml+'</div><div class="room-name">'+r.name+'</div><div class="room-rate">'+r.rate+' ₽/час</div>'+endTimeHtml+'<div class="live-box"><div class="live-label">Текущая стоимость</div><div class="live-val" id="lp_'+r.id+'">0 ₽</div><div class="live-time" id="lt_'+r.id+'">00:00:00</div><div class="live-rem" id="lr_'+r.id+'"></div></div><div class="room-act">'+(isActive?'<button type="button" class="btn btn-g" onclick="openModal(\''+r.id+'\')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Управление</button>':'<button type="button" class="btn btn-p" onclick="openStart(\''+r.id+'\')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>Запустить</button>')+'</div></div>';
+g.appendChild(c);
+});
+rooms.forEach(function(r){if(r.status==='active'&&r.session){updateRoomDisplay(r)}});
+}
+
+function updateRoomDisplay(r){
+var lp=document.getElementById('lp_'+r.id);
+var lt=document.getElementById('lt_'+r.id);
+var lr=document.getElementById('lr_'+r.id);
+if(!r.session)return;
+var el=getElapsedMs(r,Date.now()),ts=Math.floor(el/1000),tm=Math.floor(el/60000),h=Math.floor(tm/60),m=tm%60,s=ts%60;
+var price=clp(r,Date.now());
+if(lp)lp.textContent=price.toLocaleString('ru-RU')+' ₽';
+if(lt)lt.textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+if(lr){
+if(r.session.tariff==='fixed'&&r.session.fixedMinutes){
+var rem=r.session.fixedMinutes-tm;
+if(rem<=0){lr.textContent=' Время вышло';lr.style.color='var(--danger)'}
+else{lr.textContent='Осталось: '+Math.floor(rem/60)+'ч '+rem%60+'мин';lr.style.color='var(--warning)'}
+}else{lr.textContent=''}
+}
+}
+
+function startT(){
+if(ti)clearInterval(ti);
+ti=setInterval(function(){
+for(var i=0;i<rooms.length;i++){
+var r=rooms[i];
+if(r.status==='active'&&r.session){
+updateRoomDisplay(r);
+if(cmr===r.id)uLive(r,clp(r,Date.now()));
+}
+}
+},1000);
+}
+function gBH(tm){var h=Math.floor(tm/60),m=tm%60,r;if(m<20)r=h;else if(m<40)r=h+0.5;else r=h+1;if(r===0&&tm>0){if(tm<20)r=0;else if(tm<40)r=0.5;else r=1}return r}
+function clp(r,now){if(!r.session)return 0;var tm=getElapsedMin(r,now),tp;if(r.session.tariff==='fixed'&&r.session.fixedMinutes){tp=Math.round((r.session.fixedMinutes/60)*r.rate)}else{tp=gBH(tm)*r.rate}var pp=r.session.products?r.session.products.reduce(function(s,p){return s+p.price*p.qty},0):0;return Math.round(tp+pp)}
+function cto(r,end){if(!r.session)return 0;var tm=getElapsedMin(r,end);if(r.session.tariff==='fixed'&&r.session.fixedMinutes){return Math.round((r.session.fixedMinutes/60)*r.rate)}return Math.round(gBH(tm)*r.rate)}
+
+function calcFixedEndTime(){
+    var sH=parseInt(document.getElementById('sSH').value)||0;
+    var sM=parseInt(document.getElementById('sSM').value)||0;
+    var fH=parseInt(document.getElementById('fH').value)||0;
+    var fM=parseInt(document.getElementById('fM').value)||0;
+    
+    var totalMin=sH*60+sM+fH*60+fM;
+    var endH=Math.floor(totalMin/60)%24;
+    var endM=totalMin%60;
+    
+    var el=document.getElementById('fEnd');
+    if(el) el.textContent=String(endH).padStart(2,'0')+':'+String(endM).padStart(2,'0');
+}
+
+function openStart(rid){
+cmr=rid;
+var room=rooms.find(function(r){return r.id===rid});
+document.getElementById('mTitle').textContent=room.name;
+var now=new Date(),dH=String(now.getHours()).padStart(2,'0'),dM=String(now.getMinutes()).padStart(2,'0');
+document.getElementById('mBody').innerHTML='<div class="sf"><div class="sf-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Время начала</div><div class="sf-d">Укажите когда начали играть. Прошлое время — расчёт набежавшей суммы.</div><div class="sf-time"><div class="sf-tb"><input type="text" id="sSH" placeholder="чч" maxlength="2" value="'+dH+'" onfocus="this.select()" oninput="autoAdv(this,\'sSM\')" onkeydown="handleTimeEnter(event,\'sSM\')"><span class="colon">:</span><input type="text" id="sSM" placeholder="мм" maxlength="2" value="'+dM+'" onfocus="this.select()" oninput="autoAdv(this,null)" onkeydown="handleTimeEnter(event,null)"></div></div><div class="hint">Оставьте текущее или введите прошлое время</div></div><div class="sf"><div class="sf-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Тариф</div><div class="tariff-row"><button type="button" class="tariff-btn on" onclick="selT(\'unlimited\',this)"><span class="ti"></span>Безлимит</button><button type="button" class="tariff-btn" onclick="selT(\'fixed\',this)"><span class="ti">⏱</span>Фикс. время</button></div><div class="tariff-desc">Безлимит — по факту. Фиксированный — фикс. сумма за N часов.</div><div class="fixed-row" id="fTI"><label>Играть:</label><div class="sf-time"><div class="sf-tb"><input type="text" id="fH" placeholder="1" maxlength="2" value="" onfocus="this.select()" oninput="autoAdv(this,\'fM\');calcFixedPrice()" onkeydown="handleTimeEnter(event,\'fM\')"><span class="colon">:</span><input type="text" id="fM" placeholder="30" maxlength="2" value="" onfocus="this.select()" oninput="calcFixedPrice()" onkeydown="handleTimeEnter(event,null)"></div></div><span style="color:var(--text-muted);font-size:8px">ч:м</span><div class="fh">Сумма: <span id="fPP" style="color:var(--accent);font-weight:700">'+room.rate+' ₽</span></div><div style="margin-top:6px;font-size:9px;color:var(--text-secondary)">Окончание: <span id="fEnd" style="color:var(--accent);font-weight:700">—</span></div></div></div>';
+document.getElementById('mFtr').innerHTML='<button type="button" class="btn btn-g" onclick="closeModal()">Отмена</button><button type="button" class="btn btn-p" onclick="startS(\''+rid+'\')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>Начать</button>';
+document.getElementById('modalOverlay').classList.add('on');
+}
+function handleTimeEnter(e,nextId){
+if(e.key==='Enter'){
+if(nextId){
+var next=document.getElementById(nextId);
+if(next){next.focus();next.select();}
+}else{
+var modal=document.getElementById('modalOverlay');
+if(modal.classList.contains('on')){
+var btn=document.querySelector('#mFtr .btn-p');
+if(btn)btn.click();
+}
+}
+}
+}
+function calcFixedPrice(){
+var room=rooms.find(function(r){return r.id===cmr});
+if(!room)return;
+var hVal=document.getElementById('fH').value;
+var mVal=document.getElementById('fM').value;
+var h=parseInt(hVal)||0;
+var m=parseInt(mVal)||0;
+var totalMin=h*60+m;
+var price=Math.round((totalMin/60)*room.rate);
+document.getElementById('fPP').textContent=price.toLocaleString('ru-RU')+' ₽';
+calcFixedEndTime();
+}
+function selT(t,el){document.querySelectorAll('.tariff-btn').forEach(function(o){o.classList.remove('on')});el.classList.add('on');var ft=document.getElementById('fTI');if(ft)ft.classList.toggle('on',t==='fixed');if(t==='fixed') setTimeout(calcFixedEndTime, 50);}
+function startS(rid){
+var room=rooms.find(function(r){return r.id===rid});
+var aT=document.querySelector('.tariff-btn.on');
+var tT=aT.textContent.trim().includes('Безлимит')?'unlimited':'fixed';
+var hS=document.getElementById('sSH').value.trim(),mS=document.getElementById('sSM').value.trim(),h=parseInt(hS),m=parseInt(mS);
+if(isNaN(h)||isNaN(m)||h<0||h>23||m<0||m>59){alert('Корректное время (чч:мм)');return}
+var now=new Date(),st=new Date(now.getFullYear(),now.getMonth(),now.getDate(),h,m,0,0);
+if(st.getTime()>now.getTime())st.setDate(st.getDate()-1);
+var fm=null;
+if(tT==='fixed'){
+var fh=parseInt(document.getElementById('fH').value)||0;
+var fm2=parseInt(document.getElementById('fM').value)||0;
+if(fh===0&&fm2===0){alert('Укажите время');return}
+fm=fh*60+fm2;
+}
+room.status='active';
+room.session={startTime:st.getTime(),tariff:tT,fixedMinutes:fm,products:[],adm:an,isPaused:false,totalPausedMs:0,pauseStart:null};
+closeModal();renderR();savePart('rooms');
+}
+function openModal(rid){
+cmr=rid;
+var room=rooms.find(function(r){return r.id===rid});
+document.getElementById('mTitle').textContent=room.name;
+renderMB(room);
+var pTxt=room.session.isPaused?'Продолжить':'Пауза';
+var pSvg=room.session.isPaused?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
+document.getElementById('mFtr').innerHTML='<button type="button" class="btn btn-w" onclick="transferSession(\''+rid+'\')" title="Пересадить в другую комнату"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px"><path d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/></svg>Пересадить</button><button type="button" class="btn btn-w" onclick="togglePause(\''+rid+'\')">'+pSvg+'<span>'+pTxt+'</span></button><button type="button" class="btn btn-d" onclick="stopS(\''+rid+'\')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="1"/></svg>Остановить</button>';
+document.getElementById('modalOverlay').classList.add('on');
+}
+
+function addFixedTime(rid){
+    var room = rooms.find(function(r){ return r.id === rid; });
+    if(!room || !room.session || room.session.tariff !== 'fixed') return;
+    
+    var hVal = document.getElementById('addTimeH').value;
+    var mVal = document.getElementById('addTimeM').value;
+    var h = parseInt(hVal) || 0;
+    var m = parseInt(mVal) || 0;
+    
+    if(h === 0 && m === 0){
+        alert('Введите часы или минуты');
+        return;
+    }
+    
+    var minsToAdd = h * 60 + m;
+    room.session.fixedMinutes += minsToAdd;
+    
+    savePart('rooms');
+    renderMB(room);
+    renderR();
+}
+
+function transferSession(fromId){
+var fromRoom=rooms.find(function(r){return r.id===fromId});
+if(!fromRoom||!fromRoom.session)return;
+var freeRooms=rooms.filter(function(r){return r.status==='free'&&r.id!==fromId});
+if(freeRooms.length===0){alert('Нет свободных комнат для пересадки');return}
+var html='<div style="margin-bottom:10px;font-size:11px;color:var(--text-secondary)">Перенести сессию из <b>'+fromRoom.name+'</b> в:</div><div style="display:flex;flex-direction:column;gap:6px">';
+freeRooms.forEach(function(r){
+var typeLabel=r.type==='vip'?'<span class="tag vip">VIP</span>':'<span class="tag eco">Эконом</span>';
+html+='<button type="button" class="btn btn-g" style="width:100%;justify-content:flex-start;padding:12px" onclick="doTransfer(\''+fromId+'\',\''+r.id+'\')">'+typeLabel+' <span style="margin-left:6px">'+r.name+'</span><span style="margin-left:auto;color:var(--text-muted);font-size:10px">'+r.rate+' ₽/ч</span></button>';
+});
+html+='</div>';
+document.getElementById('mBody').innerHTML=html;
+document.getElementById('mTitle').textContent='Пересадить клиента';
+document.getElementById('mFtr').innerHTML='<button type="button" class="btn btn-g" onclick="openModal(\''+fromId+'\')">← Назад</button>';
+}
+function doTransfer(fromId,toId){
+var fromRoom=rooms.find(function(r){return r.id===fromId});
+var toRoom=rooms.find(function(r){return r.id===toId});
+if(!fromRoom||!toRoom||!fromRoom.session)return;
+toRoom.session=JSON.parse(JSON.stringify(fromRoom.session));
+toRoom.status='active';
+fromRoom.status='free';
+fromRoom.session=null;
+cmr=toId;
+closeModal();
+renderR();
+savePart('rooms');
+setTimeout(function(){openModal(toId)},100);
+}
+function renderMB(room){
+var modal=document.getElementById('roomModal');
+var savedScroll=modal.scrollTop;
+var b=document.getElementById('mBody'),s=room.session,st=new Date(s.startTime),ts=st.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}),ds=st.toLocaleDateString('ru-RU',{day:'numeric',month:'short'}),ti2=s.tariff==='unlimited'?'Безлимит':'Фикс: '+(s.fixedMinutes/60)+'ч';
+var drinks=wh.filter(function(p){return p.category==='drink'}).sort(function(a,b){return a.name.localeCompare(b.name,'ru')}),snacks=wh.filter(function(p){return p.category==='snack'}).sort(function(a,b){return a.name.localeCompare(b.name,'ru')});
+function bSI(items){return items.map(function(p){var q=gPQ(room,p.id);return '<div class="psi" id="psi_'+p.id+'"><div class="psi-l"><div class="psi-n">'+p.name+'</div><div class="psi-p">'+p.price+' ₽</div></div><div class="psi-a"><button type="button" class="sq rem" onclick="rPR(\''+room.id+'\','+p.id+')">−</button><span class="sqv'+(q>0?' on':'')+'" id="q_'+p.id+'">'+q+'</span><button type="button" class="sq add" onclick="aPR(\''+room.id+'\','+p.id+',event)">+</button></div></div>'}).join('')}
+var dH=drinks.length>0?'<div class="cat-l">Напитки</div>'+bSI(drinks):'',sH=snacks.length>0?'<div class="cat-l">Закуски</div>'+bSI(snacks):'';
+var pp=0;if(s.products&&s.products.length>0)pp=s.products.reduce(function(sum,p){return sum+p.price*p.qty},0);
+var aH='';if(s.products&&s.products.length>0){aH=s.products.map(function(p){return '<div class="apc"><div class="info"><div class="nm">'+p.name+'</div><div class="dt">'+p.price+' ₽ × '+p.qty+'</div></div><div class="tot">'+(p.price*p.qty)+' ₽</div><button type="button" class="ap-rm" onclick="rPR(\''+room.id+'\','+p.productId+')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>'}).join('')}else{aH='<div class="npm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg><div>Нет товаров</div></div>'}
+var cp=clp(room,Date.now());
+var editTimeHtml='<div class="sf" style="margin-bottom:14px;padding:12px;background:var(--bg-elevated);border-radius:var(--r-md)"><div class="sf-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Изменить время начала</div><div class="sf-time"><div class="sf-tb"><input type="text" id="editSH" placeholder="чч" maxlength="2" value="'+String(st.getHours()).padStart(2,'0')+'" onfocus="this.select()" oninput="autoAdv(this,\'editSM\')" onkeydown="handleTimeEnter(event,\'editSM\')"><span class="colon">:</span><input type="text" id="editSM" placeholder="мм" maxlength="2" value="'+String(st.getMinutes()).padStart(2,'0')+'" onfocus="this.select()" onkeydown="handleTimeEnter(event,null)"></div></div><button type="button" class="btn btn-sm btn-p" style="margin-top:8px;width:100%" onclick="updateStartTime(\''+room.id+'\')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>Обновить время</button></div>';
+
+var addTimeHtml = '';
+if(s.tariff === 'fixed'){
+    addTimeHtml = '<div class="sf" style="margin-top:14px;padding:12px;background:var(--bg-elevated);border-radius:var(--r-md);border:1px solid var(--accent-glow);"><div class="sf-l" style="color:var(--accent)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Продлить сессию</div><div style="display:flex;gap:6px;align-items:center;margin-top:6px"><div class="sf-tb" style="flex:1"><input type="text" id="addTimeH" placeholder="0" maxlength="2" style="width:100%;background:transparent;border:none;color:var(--text);font-family:\'JetBrains Mono\',monospace;font-size:22px;font-weight:700;text-align:center;padding:12px 4px;outline:none"><span class="unit" style="color:var(--text-muted);font-size:11px;font-weight:600;padding-right:8px">ч</span></div><div class="sf-tb" style="flex:1"><input type="text" id="addTimeM" placeholder="0" maxlength="2" style="width:100%;background:transparent;border:none;color:var(--text);font-family:\'JetBrains Mono\',monospace;font-size:22px;font-weight:700;text-align:center;padding:12px 4px;outline:none"><span class="unit" style="color:var(--text-muted);font-size:11px;font-weight:600;padding-right:8px">мин</span></div><button type="button" class="btn btn-p" onclick="addFixedTime(\''+room.id+'\')" style="padding:12px 16px;white-space:nowrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Добавить</button></div><div class="hint">Оставьте пустым то, что не нужно</div></div>';
+}
+
+b.innerHTML=editTimeHtml+'<div class="si"><div class="si-c"><div class="lb">Начало</div><div class="vl">'+ds+', '+ts+'</div></div><div class="si-c"><div class="lb">Тариф</div><div class="vl">'+ti2+'</div></div><div class="si-c"><div class="lb">Прошло</div><div class="vl ac" id="mE">—</div></div><div class="si-c"><div class="lb">Итого</div><div class="vl ac" id="mP">—</div></div></div>'+addTimeHtml+'<div class="mps"><div><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>Склад</h3><div class="psl" id="productList">'+dH+sH+'</div></div><div><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>Добавлено</h3><div class="apl">'+aH+'</div><div class="acp"><input type="text" id="cPN" placeholder="Товар"><input type="number" id="cPP" placeholder="₽" min="0" style="max-width:42px"><button type="button" class="btn btn-sm btn-p" onclick="addCP(\''+room.id+'\')">+</button></div></div></div><div class="payment-calc"><div class="title">Калькулятор оплаты</div><div class="payment-row"><label>К оплате:</label><span style="font-family:\'JetBrains Mono\',monospace;font-size:16px;font-weight:800;color:var(--success)">'+cp.toLocaleString('ru-RU')+' ₽</span></div><div class="payment-row"><label>Внесено:</label><input type="number" id="paymentReceived" placeholder="0" min="0" oninput="calcChange('+cp+')"></div><div class="payment-row"><label>Сдача:</label><span class="change" id="changeAmount">0 ₽</span></div></div><div class="mt"><span class="lb">Итого</span><span class="vl" id="mTV">'+cp.toLocaleString('ru-RU')+' ₽</span></div>';
+setTimeout(function(){
+if(productScrollPos[room.id]){
+var plist=document.getElementById('productList');
+if(plist)plist.scrollTop=productScrollPos[room.id];
+}
+},50);
+modal.scrollTop=savedScroll;
+}
+function calcChange(total){
+var received=parseInt(document.getElementById('paymentReceived').value)||0;
+var change=received-total;
+var changeEl=document.getElementById('changeAmount');
+if(changeEl){
+changeEl.textContent=(change>=0?change:0).toLocaleString('ru-RU')+' ₽';
+changeEl.className='change'+(change<0?' negative':'');
+}
+}
+function updateStartTime(rid){
+var room=rooms.find(function(r){return r.id===rid});
+if(!room || !room.session) return;
+var hS=document.getElementById('editSH').value.trim();
+var mS=document.getElementById('editSM').value.trim();
+var h=parseInt(hS),m=parseInt(mS);
+if(isNaN(h)||isNaN(m)||h<0||h>23||m<0||m>59){
+alert('Корректное время (чч:мм)');
+return;
+}
+var now=new Date();
+var newStartTime=new Date(now.getFullYear(),now.getMonth(),now.getDate(),h,m,0,0);
+if(newStartTime.getTime()>now.getTime()) newStartTime.setDate(newStartTime.getDate()-1);
+room.session.startTime=newStartTime.getTime();
+savePart('rooms');
+renderMB(room);
+renderR();
+alert('Время начала обновлено!');
+}
+function gPQ(room,id){if(!room.session||!room.session.products)return 0;var f=room.session.products.find(function(p){return p.productId===id});return f?f.qty:0}
+function aPR(rid,pid,event){
+var plist=document.getElementById('productList');
+if(plist)productScrollPos[rid]=plist.scrollTop;
+var room=rooms.find(function(r){return r.id===rid});
+var prod=wh.find(function(p){return p.id===pid});
+if(!prod)return;
+if(!room.session.products)room.session.products=[];
+var ex=room.session.products.find(function(p){return p.productId===pid});
+if(ex){ex.qty++}else{room.session.products.push({productId:prod.id,name:prod.name,price:prod.price,qty:1})}
+renderMB(room);
+savePart('rooms');
+}
+function rPR(rid,pid){
+var plist=document.getElementById('productList');
+if(plist)productScrollPos[rid]=plist.scrollTop;
+var room=rooms.find(function(r){return r.id===rid});
+if(!room.session||!room.session.products)return;
+var idx=-1;
+for(var i=0;i<room.session.products.length;i++){
+if(room.session.products[i].productId===pid){
+idx=i;
+break
+}
+}
+if(idx===-1)return;
+room.session.products[idx].qty--;
+if(room.session.products[idx].qty<=0)room.session.products.splice(idx,1);
+renderMB(room);
+savePart('rooms');
+}
+function addCP(rid){
+var n=document.getElementById('cPN').value.trim(),p=parseInt(document.getElementById('cPP').value);
+if(!n||!p||p<=0){alert('Введите данные');return}
+var ex=wh.find(function(x){return x.name.toLowerCase()===n.toLowerCase()});
+if(ex){
+aPR(rid,ex.id)
+}else{
+var nid=np++;
+wh.push({id:nid,name:n,price:p,category:'snack'});
+var room=rooms.find(function(r){return r.id===rid});
+if(!room.session.products)room.session.products=[];
+room.session.products.push({productId:nid,name:n,price:p,qty:1});
+renderW();
+savePart('wh')
+}
+renderMB(rooms.find(function(r){return r.id===rid}))
+}
+function uLive(room,price){
+var el=getElapsedMs(room,Date.now()),tm=Math.floor(el/60000),h=Math.floor(tm/60),m=tm%60,me=document.getElementById('mE'),mp=document.getElementById('mP'),mt=document.getElementById('mTV');
+if(me){
+if(room.session.tariff==='fixed'&&room.session.fixedMinutes){
+var rem=room.session.fixedMinutes-tm;
+me.textContent=rem<=0?'⏰ Время вышло':'Осталось: '+Math.floor(rem/60)+'ч '+rem%60+'мин'
+}else{me.textContent=h+'ч '+m+'мин'}
+}
+if(mp)mp.textContent=price.toLocaleString('ru-RU')+' ₽';
+if(mt)mt.textContent=price.toLocaleString('ru-RU')+' ₽'
+}
+function stopS(rid){
+var room=rooms.find(function(r){return r.id===rid});
+if(!room||room.status!=='active'||!room.session)return;
+var now=Date.now(),tp=cto(room,now),pp=room.session.products?room.session.products.reduce(function(s,p){return s+p.price*p.qty},0):0,tm=getElapsedMin(room,now);
+cs.unshift({id:Date.now()+Math.random(),rn:room.name,rt:room.type,rr:room.rate,st:room.session.startTime,et:now,dur:tm,tf:room.session.tariff,prod:room.session.products?room.session.products.map(function(p){return{nm:p.name,qty:p.qty,pr:p.price,tot:p.price*p.qty}}):[],tp:Math.round(tp),pp:pp,total:Math.round(tp)+pp,adm:an});
+room.status='free';room.session=null;cmr=null;closeModal();renderR();renderP();save()
+}
+function togglePause(rid){
+var room=rooms.find(function(r){return r.id===rid});
+if(!room||!room.session)return;
+var s=room.session;
+var now=Date.now();
+if(s.isPaused){
+s.totalPausedMs+=now-s.pauseStart;
+s.isPaused=false;
+s.pauseStart=null;
+}else{
+s.isPaused=true;
+s.pauseStart=now;
+}
+savePart('rooms');
+renderMB(room);
+renderR();
+}
+function closeModal(){
+document.getElementById('modalOverlay').classList.remove('on');
+cmr=null
+}
+document.getElementById('modalOverlay').addEventListener('click',function(e){
+if(e.target===document.getElementById('modalOverlay'))closeModal()
+});
+function setCalcTab(tab,el){
+calcTab=tab;
+document.querySelectorAll('#calcTabToggle .toggle-btn').forEach(function(b){b.classList.remove('on')});
+el.classList.add('on');
+document.getElementById('calcRoom').style.display=tab==='room'?'block':'none';
+document.getElementById('calcBasic').style.display=tab==='basic'?'block':'none'
+}
+function setCM(mode,el){
+cm=mode;
+document.querySelectorAll('#calcRoom .toggle-group .toggle-btn').forEach(function(b){b.classList.remove('on')});
+el.classList.add('on');
+document.getElementById('cmTime').style.display=mode==='time'?'block':'none';
+document.getElementById('cmClock').style.display=mode==='clock'?'block':'none'
+}
+function setCR(type){
+cr=type;
+document.getElementById('cVip').className='room-opt'+(type==='vip'?' v-on':'');
+document.getElementById('cEco').className='room-opt'+(type==='eco'?' e-on':'')
+}
+function autoNext(inp,nextId){
+inp.value=inp.value.replace(/[^0-9]/g,'');
+if(inp.value.length>=2&&nextId){
+var next=document.getElementById(nextId);
+if(next){
+next.focus();
+next.select()
+}
+}
+}
+function calc(){
+var rate=cr==='vip'?600:400,tm=0;
+if(cm==='time'){
+tm=(parseInt(document.getElementById('cH').value)||0)*60+(parseInt(document.getElementById('cM').value)||0)
+}else{
+var sh=document.getElementById('cSH').value,sm=document.getElementById('cSM').value,eh=document.getElementById('cEH').value,em=document.getElementById('cEM').value;
+if(!sh||!sm||!eh||!em){
+alert('Заполните все поля');
+return
+}
+var sM=parseInt(sh)*60+parseInt(sm),eM=parseInt(eh)*60+parseInt(em);
+tm=eM-sM;
+if(tm<0)tm+=1440
+}
+if(tm<=0){
+alert('Введите время');
+return
+}
+var th=Math.floor(tm/60),mn=tm%60,rH,rD;
+if(mn<20){
+rH=th;
+rD=mn===0?'Без округления':mn+'мин → до целого часа'
+}else if(mn<40){
+rH=th+0.5;
+rD=mn+'мин → 30 мин'
+}else{
+rH=th+1;
+rD=mn+'мин → +1 час'
+}
+if(rH===0&&tm>0){
+if(tm<20)rH=0;
+else if(tm<40)rH=0.5;
+else rH=1
+}
+var total=Math.round(rH*rate);
+var pT=th>0?th+'ч '+mn+'мин':mn+'мин';
+var rT=rH===Math.floor(rH)?rH+' ч':Math.floor(rH)+'ч '+Math.round((rH%1)*60)+' мин';
+document.getElementById('crSub').textContent=cr==='vip'?'VIP · 600 ₽/ч':'Эконом · 400 ₽/ч';
+document.getElementById('crP').textContent=pT;
+document.getElementById('crR').textContent=rD;
+document.getElementById('crRR').textContent=rT;
+document.getElementById('crT').textContent=rate+' ₽/час';
+document.getElementById('crTot').textContent=total.toLocaleString('ru-RU')+' ₽';
+document.getElementById('cResult').classList.add('on')
+}
+function bcUpdateDisplay(){
+var e=document.getElementById('bcExpr'),r=document.getElementById('bcResult');
+if(bcOp&&bcPrev){
+e.textContent=bcPrev+' '+bcOp
+}else{
+e.textContent=''
+}
+r.textContent=bcCurrent
+}
+function bcInput(val){
+if('0123456789.'.indexOf(val)!==-1){
+if(bcNewNum){
+bcCurrent=val==='.'?'0.':val;
+bcNewNum=false
+}else{
+if(val==='.'&&bcCurrent.indexOf('.')!==-1)return;
+bcCurrent=bcCurrent+val
+}
+}else if('+-−×÷%'.indexOf(val)!==-1){
+if(bcOp&&!bcNewNum){
+bcEquals()
+}
+bcPrev=bcCurrent;
+bcOp=val;
+bcNewNum=true
+}
+bcUpdateDisplay()
+}
+function bcEquals(){
+if(!bcOp||!bcPrev)return;
+var a=parseFloat(bcPrev),b=parseFloat(bcCurrent),result=0;
+if(bcOp==='+')result=a+b;
+else if(bcOp==='−'||bcOp==='-')result=a-b;
+else if(bcOp==='×')result=a*b;
+else if(bcOp==='÷'){
+if(b===0){
+bcCurrent='Ошибка';
+bcOp='';
+bcPrev='';
+bcNewNum=true;
+bcUpdateDisplay();
+return
+}
+result=a/b
+}else if(bcOp==='%')result=a*b/100;
+if(result%1!==0){
+result=parseFloat(result.toFixed(8))
+}
+addToHistory(bcPrev,bcOp,bcCurrent,result);
+bcCurrent=String(result);
+bcOp='';
+bcPrev='';
+bcNewNum=true;
+bcUpdateDisplay()
+}
+function bcClear(){
+bcCurrent='0';
+bcPrev='';
+bcOp='';
+bcNewNum=true;
+bcUpdateDisplay()
+}
+function bcBack(){
+if(bcNewNum){
+bcClear();
+return
+}
+if(bcCurrent.length<=1||bcCurrent==='Ошибка'){
+bcCurrent='0';
+bcNewNum=true
+}else{
+bcCurrent=bcCurrent.slice(0,-1)
+}
+bcUpdateDisplay()
+}
+function addToHistory(prev,op,current,result){
+var symbols={'+':'+','−':'-','×':'*','÷':'/'};
+var symbol=symbols[op]||op;
+var expr=prev+' '+symbol+' '+current;
+calcHistory.unshift({expr:expr,result:result,time:new Date().toISOString()});
+if(calcHistory.length>50)calcHistory.pop();
+localStorage.setItem('gz_calcHistory',JSON.stringify(calcHistory));
+renderCalcHistory()
+}
+function renderCalcHistory(){
+var list=document.getElementById('calcHistoryList');
+if(!list)return;
+if(calcHistory.length===0){
+list.innerHTML='<div style="padding:10px;text-align:center;color:var(--text-muted);font-size:9px">История пуста</div>';
+return
+}
+list.innerHTML=calcHistory.map(function(h,i){
+return '<div class="item" onclick="useHistoryResult(\''+h.result+'\')" title="Нажмите чтобы использовать"><div class="expr">'+h.expr+' =</div><div class="result">'+h.result+'</div></div>'
+}).join('')
+}
+function toggleCalcHistory(){
+var h=document.getElementById('calcHistory');
+h.classList.toggle('on');
+if(h.classList.contains('on'))renderCalcHistory()
+}
+function clearCalcHistory(){
+calcHistory=[];
+localStorage.removeItem('gz_calcHistory');
+renderCalcHistory()
+}
+function useHistoryResult(val){
+bcCurrent=val;
+bcNewNum=true;
+bcUpdateDisplay();
+document.getElementById('calcHistory').classList.remove('on')
+}
+document.addEventListener('keydown',function(e){
+if(calcTab!=='basic')return;
+if(e.target.tagName==='INPUT')return;
+if(e.key>='0'&&e.key<='9'){
+bcInput(e.key)
+}else if(e.key==='.'){
+bcInput('.')
+}else if(e.key==='+'){
+bcInput('+')
+}else if(e.key==='-'){
+bcInput('−')
+}else if(e.key==='*'){
+bcInput('×')
+}else if(e.key==='/'){
+e.preventDefault();
+bcInput('÷')
+}else if(e.key==='%'){
+bcInput('%')
+}else if(e.key==='Enter'||e.key==='='){
+e.preventDefault();
+bcEquals()
+}else if(e.key==='Backspace'){
+bcBack()
+}else if(e.key==='Escape'){
+bcClear()
+}
+});
+document.addEventListener('click',function(e){
+if(!e.target.closest('.basic-calc')){
+document.getElementById('calcHistory').classList.remove('on')
+}
+});
+function switchWT(tab,el){
+cwt=tab;
+document.querySelectorAll('.wh-t').forEach(function(t){t.classList.remove('on')});
+el.classList.add('on');
+renderW()
+}
+function renderW(){
+var c=document.getElementById('whContent'),items=cwt==='client'?wh:aw;
+var drinks=items.filter(function(p){return p.category==='drink'}).sort(function(a,b){return a.name.localeCompare(b.name,'ru')}),snacks=items.filter(function(p){return p.category==='snack'}).sort(function(a,b){return a.name.localeCompare(b.name,'ru')});
+var html='';
+if(cwt==='admin')sp.clear();
+if(drinks.length>0){
+html+='<div class="wh-cat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>Напитки ('+drinks.length+')</div>';
+html+='<div class="wh-th"><span></span><span>Название</span><span>Цена</span><span></span></div>';
+drinks.forEach(function(p){html+=bPR(p)})
+}
+if(snacks.length>0){
+html+='<div class="wh-cat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>Закуски ('+snacks.length+')</div>';
+html+='<div class="wh-th"><span></span><span>Название</span><span>Цена</span><span></span></div>';
+snacks.forEach(function(p){html+=bPR(p)})
+}
+if(drinks.length===0&&snacks.length===0)html='<div class="no-data">Склад пуст</div>';
+c.innerHTML=html;
+uMD()
+}
+function bPR(p){
+if(cwt==='admin'){
+return '<div class="wh-tr"><span style="width:22px"></span><span class="nm">'+p.name+'</span><span class="pr">'+p.price+' ₽</span><div class="act"><button type="button" class="wh-del" onclick="dAP('+p.id+')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg></button></div></div>'
+}
+var ch=sp.has(p.id)?'checked':'';
+return '<div class="wh-tr"><input type="checkbox" class="wh-cb" data-id="'+p.id+'" '+ch+' onchange="tPS('+p.id+',this.checked)"><span class="nm">'+p.name+'</span><span class="pr">'+p.price+' ₽</span><div class="act"><button type="button" class="wh-del" onclick="dP('+p.id+')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg></button></div></div>'
+}
+function tPS(id,ch){
+if(ch)sp.add(id);
+else sp.delete(id);
+uMD();
+uSAC()
+}
+function uSAC(){
+if(cwt!=='client')return;
+var cb=document.getElementById('saCheck');
+if(cb)cb.checked=sp.size===wh.length&&wh.length>0
+}
+function toggleSA(){
+if(cwt!=='client')return;
+var cb=document.getElementById('saCheck');
+if(cb.checked)wh.forEach(function(p){sp.add(p.id)});
+else sp.clear();
+document.querySelectorAll('.wh-cb').forEach(function(c){c.checked=sp.has(parseInt(c.dataset.id))});
+uMD()
+}
+function uMD(){
+if(cwt!=='client')return;
+var b=document.getElementById('mDel'),c=document.getElementById('delCt');
+if(sp.size>0){
+b.classList.add('on');
+c.textContent=sp.size
+}else b.classList.remove('on')
+}
+function delSelected(){
+if(sp.size===0)return;
+if(!confirm('Удалить '+sp.size+'?'))return;
+wh=wh.filter(function(p){return!sp.has(p.id)});
+sp.clear();
+document.getElementById('saCheck').checked=false;
+renderW();
+savePart('wh')
+}
+function dP(id){
+if(!confirm('Удалить?'))return;
+wh=wh.filter(function(p){return p.id!==id});
+sp.delete(id);
+renderW();
+savePart('wh')
+}
+function dAP(id){
+if(!confirm('Удалить?'))return;
+aw=aw.filter(function(p){return p.id!==id});
+renderW();
+renderAPS();
+savePart('aw')
+}
+function addP(){
+if(cwt==='admin'){
+var n=document.getElementById('nPName').value.trim(),p=parseInt(document.getElementById('nPPrice').value),c=document.getElementById('nPCat').value;
+if(!n||!p||p<=0){alert('Заполните');return}
+aw.push({id:nap++,name:n,price:p,category:c});
+document.getElementById('nPName').value='';
+document.getElementById('nPPrice').value='';
+renderW();
+renderAPS();
+savePart('aw')
+}else{
+var n=document.getElementById('nPName').value.trim(),p=parseInt(document.getElementById('nPPrice').value),c=document.getElementById('nPCat').value;
+if(!n||!p||p<=0){alert('Заполните');return}
+wh.push({id:np++,name:n,price:p,category:c});
+document.getElementById('nPName').value='';
+document.getElementById('nPPrice').value='';
+renderW();
+savePart('wh')
+}
+}
+function switchAW(tab,el){
+awt=tab;
+document.querySelectorAll('.awt-b').forEach(function(t){t.classList.remove('on')});
+el.classList.add('on');
+renderAPS()
+}
+function renderAPS(){
+var s=document.getElementById('admPS');
+s.innerHTML='<option value="">Выберите...</option>';
+var items=awt==='client'?wh:aw;
+items.forEach(function(p){
+s.innerHTML+='<option value="'+p.id+'|'+awt+'">'+p.name+' — '+p.price+' ₽</option>'
+})
+}
+function renderAP(){
+var tb=document.getElementById('admPB');
+tb.innerHTML='';
+var t=0;
+ap.forEach(function(p,i){
+t+=p.price*p.qty;
+var tr=document.createElement('tr');
+tr.innerHTML='<td>'+p.name+'</td><td>'+p.qty+'</td><td>'+p.price+' ₽</td><td style="font-weight:700;color:var(--accent)">'+(p.price*p.qty)+' ₽</td><td><button type="button" class="wh-del" onclick="rAP('+i+')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></td>';
+tb.appendChild(tr)
+});
+if(ap.length===0)tb.innerHTML='<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:12px">Нет покупок</td></tr>';
+var rem=as-t;
+document.getElementById('sBase').textContent=as.toLocaleString('ru-RU')+' ₽';
+document.getElementById('sBuy').textContent=t.toLocaleString('ru-RU')+' ₽';
+document.getElementById('sRem').textContent=rem.toLocaleString('ru-RU')+' ₽';
+document.getElementById('sRem').className='sv '+(rem>=0?'pos':'neg');
+var sessionsTotal=cs.reduce(function(s,r){return s+r.total},0);
+var grandTotal=sessionsTotal+t;
+document.getElementById('sTot').textContent=grandTotal.toLocaleString('ru-RU')+' ₽'
+}
+function addAP(){
+var s=document.getElementById('admPS'),q=document.getElementById('admPQ'),v=s.value;
+if(!v){alert('Выберите');return}
+var qty=parseInt(q.value)||1;
+if(qty<1)qty=1;
+var pts=v.split('|'),pid=parseInt(pts[0]),wt=pts[1];
+var items=wt==='client'?wh:aw;
+var prod=items.find(function(p){return p.id===pid});
+if(!prod){alert('Не найден');return}
+ap.push({productId:prod.id,name:prod.name,price:prod.price,qty:qty,src:wt==='client'?'клиент':'админ'});
+q.value='1';
+renderAP();
+savePart('products')
+}
+function rAP(i){
+ap.splice(i,1);
+renderAP();
+savePart('products')
+}
+function renderP(){
+var sm=document.getElementById('rptSm'),tb=document.getElementById('rptBody'),em=document.getElementById('rptEmpty');
+if(cs.length===0){
+sm.innerHTML='';
+tb.innerHTML='';
+em.style.display='block';
+return
+}
+em.style.display='none';
+var ts=cs.length,tr=cs.reduce(function(s,r){return s+r.total},0),tp=cs.reduce(function(s,r){return s+r.pp},0);
+sm.innerHTML='<div class="sm-c"><div class="lb">Сессий</div><div class="vl ac">'+ts+'</div></div><div class="sm-c"><div class="lb">Выручка</div><div class="vl sc">'+tr.toLocaleString('ru-RU')+' ₽</div></div><div class="sm-c"><div class="lb">Товары</div><div class="vl wn">'+tp.toLocaleString('ru-RU')+' ₽</div></div>';
+tb.innerHTML='';
+
+var vipSessions=cs.filter(function(s){return s.rt==='vip'});
+var ecoSessions=cs.filter(function(s){return s.rt==='eco'});
+
+function buildSessionRow(s){
+var idx=cs.indexOf(s);
+var st=new Date(s.st),en=new Date(s.et),stS=st.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}),enS=en.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}),dH=Math.floor(s.dur/60),dM=s.dur%60,dS=dH>0?dH+'ч '+dM+'мин':dM+'мин',pS=s.prod.length>0?s.prod.map(function(p){return p.nm+' ×'+p.qty}).join(', '):'—';
+var tr2=document.createElement('tr');
+tr2.innerHTML='<td><span class="rt-b '+s.rt+'">'+(s.rt==='vip'?'VIP':'Эконом')+'</span> '+s.rn+'</td><td>'+stS+'</td><td>'+enS+'</td><td>'+dS+'</td><td style="max-width:140px;font-size:9px;color:var(--text-muted)">'+pS+'</td><td>'+s.tp.toLocaleString('ru-RU')+' ₽</td><td>'+s.pp.toLocaleString('ru-RU')+' ₽</td><td style="font-weight:700;color:var(--success)">'+s.total.toLocaleString('ru-RU')+' ₽</td><td><div class="row-btns"><button type="button" class="rb" onclick="openEdit('+idx+')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button><button type="button" class="rb del" onclick="delS('+idx+')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button></div></td>';
+return tr2;
+}
+
+if(vipSessions.length>0){
+var vipHeader=document.createElement('tr');
+vipHeader.className='rpt-section-header vip';
+vipHeader.innerHTML='<td colspan="9">★ VIP Комнаты ('+vipSessions.length+')</td>';
+tb.appendChild(vipHeader);
+vipSessions.forEach(function(s){tb.appendChild(buildSessionRow(s))});
+}
+
+if(vipSessions.length>0 && ecoSessions.length>0){
+var divider=document.createElement('tr');
+divider.className='rpt-divider';
+divider.innerHTML='<td colspan="9"></td>';
+tb.appendChild(divider);
+}
+
+if(ecoSessions.length>0){
+var ecoHeader=document.createElement('tr');
+ecoHeader.className='rpt-section-header eco';
+ecoHeader.innerHTML='<td colspan="9">🖥 Эконом Комнаты ('+ecoSessions.length+')</td>';
+tb.appendChild(ecoHeader);
+ecoSessions.forEach(function(s){tb.appendChild(buildSessionRow(s))});
+}
+
+renderAP();
+renderTotals();
+}
+function renderTotals(){
+if(cs.length===0){
+document.getElementById('totalsRow').style.display='none';
+return;
+}
+var sessionsTotal=cs.reduce(function(sum,s){return sum+s.total},0);
+var adminPurchases=ap.reduce(function(sum,p){return sum+p.price*p.qty},0);
+var remainingSalary=as-adminPurchases;
+var netProfit=sessionsTotal-remainingSalary;
+
+var row=document.getElementById('totalsRow');
+row.style.display='flex';
+row.innerHTML=
+'<div class="total-box"><div class="t-label">Выручка за смену</div><div class="t-value green">'+sessionsTotal.toLocaleString('ru-RU')+' ₽</div><div class="t-sub">Итого по всем сессиям</div></div>'+
+'<div class="total-box"><div class="t-label">Остаток ЗП</div><div class="t-value gold">'+remainingSalary.toLocaleString('ru-RU')+' ₽</div><div class="t-sub">'+as.toLocaleString('ru-RU')+' ₽ − '+adminPurchases.toLocaleString('ru-RU')+' ₽ (покупки)</div></div>'+
+'<div class="total-box highlight"><div class="t-label">Чистая прибыль (− остаток ЗП)</div><div class="t-value accent">'+netProfit.toLocaleString('ru-RU')+' ₽</div><div class="t-sub">'+sessionsTotal.toLocaleString('ru-RU')+' ₽ − '+remainingSalary.toLocaleString('ru-RU')+' ₽ (остаток ЗП)</div></div>'
+}
+function openEdit(idx){
+ei=idx;
+var s=cs[idx];
+document.getElementById('eTitle').textContent='Редактирование';
+var st=new Date(s.st),en=new Date(s.et);
+var sH=st.getHours(),sM=st.getMinutes(),eH=en.getHours(),eM=en.getMinutes();
+var dH=Math.floor(s.dur/60),dM=s.dur%60;
+var drinks=wh.filter(function(p){return p.category==='drink'}).sort(function(a,b){return a.name.localeCompare(b.name,'ru')});
+var snacks=wh.filter(function(p){return p.category==='snack'}).sort(function(a,b){return a.name.localeCompare(b.name,'ru')});
+var drinkOpts=drinks.map(function(p){return '<option value="'+p.id+'">'+p.name+' ('+p.price+' ₽)</option>'}).join('');
+var snackOpts=snacks.map(function(p){return '<option value="'+p.id+'">'+p.name+' ('+p.price+' ₽)</option>'}).join('');
+var pH=s.prod.map(function(p,i){return '<div class="epr"><span class="en">'+p.nm+'</span><input type="number" class="eq" value="'+p.qty+'" min="0" oninput="uEP('+idx+','+i+',this.value);updateEditTotal('+idx+')"><button type="button" class="erm" onclick="rEP('+idx+','+i+')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>'}).join('');
+document.getElementById('eBody').innerHTML='<div class="ef">'+
+'<div class="e-row"><div class="efield"><label>Комната</label><input type="text" id="eRN" value="'+s.rn+'"></div><div class="efield"><label>Тип</label><select id="eRT" onchange="updateEditTotal('+idx+')"><option value="vip" '+(s.rt==='vip'?'selected':'')+'>VIP</option><option value="eco" '+(s.rt==='eco'?'selected':'')+'>Эконом</option></select></div></div>'+
+'<div class="e-row"><div class="efield"><label>Начало</label><div class="sf-time"><div class="sf-tb"><input type="text" id="eStH" maxlength="2" value="'+String(sH).padStart(2,'0')+'" oninput="autoAdv(this,\'eStM\')" onkeydown="handleTimeEnter(event,\'eStM\')"><span class="colon">:</span><input type="text" id="eStM" maxlength="2" value="'+String(sM).padStart(2,'0')+'" oninput="autoAdv(this,null)" onkeydown="handleTimeEnter(event,null)"></div></div></div>'+
+'<div class="efield"><label>Конец</label><div class="sf-time"><div class="sf-tb"><input type="text" id="eEnH" maxlength="2" value="'+String(eH).padStart(2,'0')+'" oninput="autoAdv(this,\'eEnM\')" onkeydown="handleTimeEnter(event,\'eEnM\')"><span class="colon">:</span><input type="text" id="eEnM" maxlength="2" value="'+String(eM).padStart(2,'0')+'" oninput="autoAdv(this,null)" onkeydown="handleTimeEnter(event,null)"></div></div></div></div>'+
+'<div class="e-row"><div class="efield"><label>Длительность</label><div class="sf-time"><div class="sf-tb"><input type="text" id="eDurH" maxlength="2" value="'+dH+'" oninput="autoAdv(this,\'eDurM\');updateEditTotal('+idx+')" onkeydown="handleTimeEnter(event,\'eDurM\')"><span class="colon">:</span><input type="text" id="eDurM" maxlength="2" value="'+String(dM).padStart(2,'0')+'" oninput="updateEditTotal('+idx+')" onkeydown="handleTimeEnter(event,null)"></div></div></div>'+
+'<div class="efield"><label>Тариф</label><select id="eTar" onchange="updateEditTotal('+idx+')"><option value="unlimited" '+(s.tf==='unlimited'?'selected':'')+'>Безлимит</option><option value="fixed" '+(s.tf==='fixed'?'selected':'')+'>Фикс.</option></select></div></div>'+
+'<div class="e-row"><div class="efield"><label>За время <span style="color:var(--text-muted);font-weight:400">(можно изменить)</span></label><input type="number" id="eTP" value="'+s.tp+'" min="0"></div><div class="efield"><label>За товары</label><input type="number" id="ePP" value="'+s.pp+'" min="0" oninput="updateEditTotal('+idx+')"></div></div>'+
+'<div class="efield"><label>Товары</label><div class="epl">'+pH+'</div><div class="aep" style="flex-direction:column;gap:5px"><select id="eAPS"><option value="">+ Напиток</option>'+drinkOpts+'</select><select id="eAPSSnack"><option value="">+ Закуска</option>'+snackOpts+'</select><button type="button" class="btn btn-sm btn-p" onclick="addEP('+idx+')" style="width:100%">Добавить</button></div></div></div>'+
+'<div class="mt"><span class="lb">Итого</span><span class="vl" id="eTot">'+s.total.toLocaleString('ru-RU')+' ₽</span></div></div>';
+document.getElementById('eFtr').innerHTML='<button type="button" class="btn btn-g" onclick="closeEdit()">Отмена</button><button type="button" class="btn btn-p" onclick="saveEdit()">Сохранить</button>';
+document.getElementById('editOverlay').classList.add('on')
+}
+function uEP(idx,i,v){
+var q=parseInt(v)||0;
+cs[idx].prod[i].qty=q;
+updateEditTotal(idx)
+}
+function rEP(idx,i){
+cs[idx].prod.splice(i,1);
+openEdit(idx)
+}
+function addEP(idx){
+var s=document.getElementById('eAPS');
+var sSnack=document.getElementById('eAPSSnack');
+var pid=parseInt(s.value)||parseInt(sSnack.value);
+if(!pid)return;
+var prod=wh.find(function(p){return p.id===pid});
+if(!prod)return;
+if(!cs[idx].prod)cs[idx].prod=[];
+var ex=cs[idx].prod.find(function(p){return p.nm===prod.name});
+if(ex){ex.qty++}else{cs[idx].prod.push({nm:prod.name,qty:1,pr:prod.price,tot:prod.price})}
+openEdit(idx)
+}
+function updateEditTotal(idx){
+if(idx===null && ei!==null) idx=ei;
+if(idx===null) return;
+var s=cs[idx];
+var durH=parseInt(document.getElementById('eDurH').value)||0;
+var durM=parseInt(document.getElementById('eDurM').value)||0;
+var totalMin=durH*60+durM;
+var rt=document.getElementById('eRT').value;
+var tf=document.getElementById('eTar').value;
+var rate=(rt==='vip')?600:400;
+var tp;
+if(tf==='fixed'){
+tp=Math.round((totalMin/60)*rate);
+}else{
+var h=Math.floor(totalMin/60);
+var m=totalMin%60;
+var rH;
+if(m<20)rH=h;
+else if(m<40)rH=h+0.5;
+else rH=h+1;
+if(rH===0&&totalMin>0){
+if(totalMin<20)rH=0;
+else if(totalMin<40)rH=0.5;
+else rH=1
+}
+tp=Math.round(rH*rate);
+}
+var pp=parseInt(document.getElementById('ePP').value)||0;
+var total=tp+pp;
+document.getElementById('eTot').textContent=total.toLocaleString('ru-RU')+' ₽'
+}
+function saveEdit(){
+if(ei===null)return;
+var s=cs[ei];
+s.rn=document.getElementById('eRN').value||s.rn;
+s.rt=document.getElementById('eRT').value;
+s.tf=document.getElementById('eTar').value;
+s.dur=(parseInt(document.getElementById('eDurH').value)||0)*60+(parseInt(document.getElementById('eDurM').value)||0);
+s.tp=parseInt(document.getElementById('eTP').value)||0;
+s.pp=parseInt(document.getElementById('ePP').value)||0;
+var d=new Date(s.st);
+d.setHours(parseInt(document.getElementById('eStH').value)||0,parseInt(document.getElementById('eStM').value)||0,0,0);
+s.st=d.getTime();
+var d2=new Date(s.et);
+d2.setHours(parseInt(document.getElementById('eEnH').value)||0,parseInt(document.getElementById('eEnM').value)||0,0,0);
+s.et=d2.getTime();
+s.prod.forEach(function(p){p.tot=p.pr*(p.qty||1)});
+s.pp=s.prod.reduce(function(sum,p){return sum+p.tot},0);
+s.total=s.tp+s.pp;
+closeEdit();
+renderP();
+savePart('sessions')
+}
+function closeEdit(){
+document.getElementById('editOverlay').classList.remove('on');
+ei=null
+}
+document.getElementById('editOverlay').addEventListener('click',function(e){
+if(e.target===document.getElementById('editOverlay'))closeEdit()
+});
+function delS(idx){
+if(!confirm('Удалить?'))return;
+cs.splice(idx,1);
+renderP();
+savePart('sessions')
+}
+function clearAll(){
+if(cs.length===0){alert('Пусто');return}
+if(!confirm('Очистить всё?'))return;
+cs=[];
+renderP();
+savePart('sessions')
+}
+function backupData(){
+var data={
+rooms:rooms,wh:wh,aw:aw,cs:cs,
+np:np,nap:nap,ap:ap,as:as,an:an,
+exportDate:new Date().toISOString(),
+version:'1.1'
+};
+var json=JSON.stringify(data,null,2);
+var blob=new Blob([json],{type:'application/json'});
+var url=URL.createObjectURL(blob);
+var a=document.createElement('a');
+a.href=url;
+a.download='gamezone_backup_'+an+'_'+new Date().toISOString().slice(0,10)+'.json';
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+URL.revokeObjectURL(url);
+showSaveIndicator('saved','резервная копия','✓ Копия скачана');
+}
+function restoreData(event){
+var file=event.target.files[0];
+if(!file)return;
+var reader=new FileReader();
+reader.onload=function(e){
+try{
+var data=JSON.parse(e.target.result);
+if(data.rooms)rooms=data.rooms;
+if(data.wh)wh=data.wh;
+if(data.aw)aw=data.aw;
+if(data.cs)cs=data.cs;
+if(data.np)np=data.np;
+if(data.nap)nap=data.nap;
+if(data.ap)ap=data.ap;
+if(data.as)as=data.as;
+save();
+renderR();renderW();renderP();renderAP();renderAPS();
+showSaveIndicator('saved','восстановление','✓ Данные восстановлены');
+}catch(err){
+alert('Ошибка чтения файла: '+err.message);
+}
+};
+reader.readAsText(file);
+event.target.value='';
+}
+function expTXT(){
+if(cs.length===0){alert('Нет данных');return}
+var t='ОТЧЁТ — GAMEZONE\n========================================\nДата: '+new Date().toLocaleDateString('ru-RU')+'\nАдмин: '+an+'\nЗП: '+as.toLocaleString('ru-RU')+' ₽\n========================================\n';
+var tr=cs.reduce(function(s,r){return s+r.total},0),tp=cs.reduce(function(s,r){return s+r.pp},0);
+t+='СВОДКА: '+cs.length+' сессий | Выручка: '+tr.toLocaleString('ru-RU')+' ₽ | Товары: '+tp.toLocaleString('ru-RU')+' ₽\n';
+cs.forEach(function(s,i){
+var st=new Date(s.st),en=new Date(s.et),dH=Math.floor(s.dur/60),dM=s.dur%60;
+t+='Сессия #'+(i+1)+': '+s.rn+' ('+(s.rt==='vip'?'VIP':'Эконом')+')\n';
+t+='  '+st.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})+' → '+en.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})+' ('+dH+'ч '+dM+'мин)\n';
+t+='  Тариф: '+(s.tf==='unlimited'?'Безлимит':'Фикс.')+' | Время: '+s.tp.toLocaleString('ru-RU')+' ₽\n';
+if(s.prod.length>0){
+t+='  Товары: ';
+s.prod.forEach(function(p){t+=p.nm+'×'+p.qty+' = '+p.tot.toLocaleString('ru-RU')+' ₽; '});
+t+='\n'
+}
+t+='  Итого: '+s.total.toLocaleString('ru-RU')+' ₽\n'
+});
+var at=0;
+t+='АДМИН: ';
+if(ap.length>0){
+t+='Покупки: ';
+ap.forEach(function(p){var tot=p.price*p.qty;at+=tot;t+=p.name+'×'+p.qty+' = '+tot.toLocaleString('ru-RU')+' ₽; '});
+t+='\n'
+}else{t+='Нет покупок\n'}
+var remainingSalary=as-at;
+t+='ЗП: '+as.toLocaleString('ru-RU')+' ₽ | Куплено: '+at.toLocaleString('ru-RU')+' ₽ | Остаток ЗП: '+remainingSalary.toLocaleString('ru-RU')+' ₽\n';
+t+='Итого с ЗП: '+(tr+remainingSalary).toLocaleString('ru-RU')+' ₽\n';
+t+='Чистая прибыль (минус остаток ЗП): '+(tr-remainingSalary).toLocaleString('ru-RU')+' ₽\n';
+dF(t,'otchet_'+an+'_'+new Date().toISOString().slice(0,10)+'.txt','text/plain')
+}
+
+function expCSV(){
+if(cs.length===0){alert('Нет данных');return}
+
+var c='';
+
+c+='ОТЧЁТ GAMEZONE\n';
+c+='Дата,'+new Date().toLocaleDateString('ru-RU')+'\n';
+c+='Администратор,'+an+'\n\n';
+
+c+='СЕССИИ\n';
+c+='Начало,Конец,Магазин (товары),Сумма за время,Итого\n';
+cs.forEach(function(s){
+var st=new Date(s.st),en=new Date(s.et);
+var stS=st.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+var enS=en.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+var ps=s.prod.length>0?s.prod.map(function(p){return p.nm+' x'+p.qty}).join('; '):'нет';
+c+=stS+','+enS+',"'+ps+'",'+s.tp+','+s.total+'\n';
+});
+
+var totalSessions=cs.reduce(function(sum,s){return sum+s.total},0);
+c+='\nИТОГО ПО СЕССИЯМ,'+totalSessions+'\n\n';
+
+c+='ПОКУПКИ АДМИНИСТРАТОРА\n';
+c+='Товар,Кол-во,Цена,Сумма\n';
+var adminPurchases=0;
+ap.forEach(function(p){
+var tot=p.price*p.qty;
+adminPurchases+=tot;
+c+='"'+p.name+'",'+p.qty+','+p.price+','+tot+'\n';
+});
+c+='\nИТОГО ПОКУПКИ АДМИНА,'+adminPurchases+'\n\n';
+
+var remainingSalary=as-adminPurchases;
+c+='ЗАРПЛАТА\n';
+c+='ЗП администратора,'+as+'\n';
+c+='Остаток ЗП (после покупок),'+remainingSalary+'\n\n';
+
+c+='ИТОГО С ЗП,'+(totalSessions+remainingSalary)+'\n';
+c+='ЧИСТАЯ ПРИБЫЛЬ (минус остаток ЗП),'+(totalSessions-remainingSalary)+'\n';
+
+dF(c,'otchet_'+an+'_'+new Date().toISOString().slice(0,10)+'.csv','text/csv;charset=utf-8')
+}
+
+function dF(content,filename,type){
+var BOM='\uFEFF';
+var blob=new Blob([BOM+content],{type:type+';charset=utf-8'});
+var url=URL.createObjectURL(blob);
+var a=document.createElement('a');
+a.href=url;
+a.download=filename;
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+URL.revokeObjectURL(url)
+}
+function autoAdv(inp, nextId){
+inp.value=inp.value.replace(/[^0-9]/g,'');
+if(inp.value.length>=2 && nextId){
+var next=document.getElementById(nextId);
+if(next){next.focus();next.select();}
+}
+if(document.getElementById('modalOverlay').classList.contains('on') && 
+   document.getElementById('fTI') && document.getElementById('fTI').classList.contains('on')) {
+    calcFixedEndTime();
+}
+if(ei!==null) updateEditTotal();
+}
+</script>
+</body>
+</html>
