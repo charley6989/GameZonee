@@ -716,11 +716,11 @@ ap=[];
 as=1200
 }
 }
-function doLogin(){var n=document.getElementById('loginName').value.trim(),si=document.getElementById('loginSalary').value,s=si?parseInt(si):1200;if(!n){alert('Введите имя');return}if(!s||s<0){alert('Укажите ЗП');return}an=n;as=s;localStorage.setItem('gz_currentAdmin',n);localStorage.setItem('gz_currentSalary',s.toString());document.getElementById('loginScreen').style.display='none';document.getElementById('app').style.display='block';document.getElementById('adminDisplay').textContent=n;load();renderR();renderW();renderP();renderAP();renderAPS();startT();startAutoSave();savePart('settings')}
-function doLogout(){if(!confirm('Завершить смену?'))return;rooms.forEach(function(r){if(r.status==='active'&&r.session){var now=Date.now(),tp=cto(r,now),pp=r.session.products?r.session.products.reduce(function(s,p){return s+p.price*p.qty},0):0,tm=getElapsedMin(r,now);cs.unshift({id:Date.now()+Math.random(),rn:r.name,rt:r.type,rr:r.rate,st:r.session.startTime,et:now,dur:tm,tf:r.session.tariff,prod:r.session.products?r.session.products.map(function(p){return{nm:p.name,qty:p.qty,pr:p.price,tot:p.price*p.qty}}):[],tp:Math.round(tp),pp:pp,total:Math.round(tp)+pp,adm:an})}r.status='free';r.session=null});save();an=null;as=null;localStorage.removeItem('gz_currentAdmin');document.getElementById('loginScreen').style.display='flex';document.getElementById('app').style.display='none';document.getElementById('loginName').value='';if(ti)clearInterval(ti);if(autoSaveTimer)clearInterval(autoSaveTimer)}
+function doLogin(){var n=document.getElementById('loginName').value.trim(),si=document.getElementById('loginSalary').value,s=si?parseInt(si):1200;if(!n){alert('Введите имя');return}if(!s||s<0){alert('Укажите ЗП');return}an=n;as=s;localStorage.setItem('gz_currentAdmin',n);localStorage.setItem('gz_currentSalary',s.toString());document.getElementById('loginScreen').style.display='none';document.getElementById('app').style.display='block';document.getElementById('adminDisplay').textContent=n;load();renderR();renderW();renderP();renderAP();renderAPS();startT();startAutoSave();savePart}
+function doLogout(){if(!confirm('Завершить смену?'))return;rooms.forEach(function(r){if(r.status==='active'&&r.session){var now=Date.now(),tp=cto(r,now),pp=r.session.products?r.session.products.reduce(function(s,p){return s+p.price*p.qty},0):0,tm=getElapsedMin(r,now);cs.unshift({id:Date.now()+Math.random(),rn:r.name,rt:r.type,rr:r.rate,st:r.session.startTime,et:now,dur:tm,tf:r.session.tariff,prod:r.session.products?r.session.products.map(function(p){return{nm:p.name,qty:p.qty,pr:p.price,tot:p.price*p.qty}}):[],tp:Math.round(tp),pp:pp,total:Math.round(tp)+pp,adm:an})}r.status='free';r.session=null});save();an=null;as=null;localStorage.removeItem('gz_currentAdmin');document.getElementById('loginScreen').style.display='flex';document.getElementById('app').style.display='none';document.getElementById('loginName').value='';if(ti)clearInterval(ti)}
 document.getElementById('loginName').addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('loginSalary').focus()});
 document.getElementById('loginSalary').addEventListener('keydown',function(e){if(e.key==='Enter')doLogin()});
-(function(){var s=localStorage.getItem('gz_currentAdmin'),sl=localStorage.getItem('gz_currentSalary');if(s){an=s;as=sl?parseInt(sl):1200;document.getElementById('loginScreen').style.display='none';document.getElementById('app').style.display='block';document.getElementById('adminDisplay').textContent=s;load();if(sl)as=parseInt(sl);renderR();renderW();renderP();renderAP();renderAPS();startT();startAutoSave()}})();
+(function(){var s=localStorage.getItem('gz_currentAdmin'),sl=localStorage.getItem('gz_currentSalary');if(s){an=s;as=sl?parseInt(sl):1200;document.getElementById('loginScreen').style.display='none';document.getElementById('app').style.display='block';document.getElementById('adminDisplay').textContent=s;load();if(sl)as=parseInt(sl);renderR();renderW();renderP();renderAP();renderAPS();startT()}})();
 function startAutoSave(){
 if(autoSaveTimer)clearInterval(autoSaveTimer);
 autoSaveTimer=setInterval(function(){
@@ -944,12 +944,8 @@ if(s.tariff === 'fixed'){
 }
 
 b.innerHTML=editTimeHtml+'<div class="si"><div class="si-c"><div class="lb">Начало</div><div class="vl">'+ds+', '+ts+'</div></div><div class="si-c"><div class="lb">Тариф</div><div class="vl">'+ti2+'</div></div><div class="si-c"><div class="lb">Прошло</div><div class="vl ac" id="mE">—</div></div><div class="si-c"><div class="lb">Итого</div><div class="vl ac" id="mP">—</div></div></div>'+addTimeHtml+'<div class="mps"><div><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>Склад</h3><div class="psl" id="productList">'+dH+sH+'</div></div><div><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>Добавлено</h3><div class="apl">'+aH+'</div><div class="acp"><input type="text" id="cPN" placeholder="Товар"><input type="number" id="cPP" placeholder="₽" min="0" style="max-width:42px"><button type="button" class="btn btn-sm btn-p" onclick="addCP(\''+room.id+'\')">+</button></div></div></div><div class="payment-calc"><div class="title">Калькулятор оплаты</div><div class="payment-row"><label>К оплате:</label><span style="font-family:\'JetBrains Mono\',monospace;font-size:16px;font-weight:800;color:var(--success)">'+cp.toLocaleString('ru-RU')+' ₽</span></div><div class="payment-row"><label>Внесено:</label><input type="number" id="paymentReceived" placeholder="0" min="0" oninput="calcChange('+cp+')"></div><div class="payment-row"><label>Сдача:</label><span class="change" id="changeAmount">0 ₽</span></div></div><div class="mt"><span class="lb">Итого</span><span class="vl" id="mTV">'+cp.toLocaleString('ru-RU')+' ₽</span></div>';
-setTimeout(function(){
-if(productScrollPos[room.id]){
 var plist=document.getElementById('productList');
-if(plist)plist.scrollTop=productScrollPos[room.id];
-}
-},50);
+if(plist&&productScrollPos[room.id]){plist.scrollTop=productScrollPos[room.id];}
 modal.scrollTop=savedScroll;
 }
 function calcChange(total){
@@ -1709,9 +1705,7 @@ var c='';
 
 c+='ОТЧЁТ GAMEZONE\n';
 c+='Дата,'+new Date().toLocaleDateString('ru-RU')+'\n';
-c+='Администратор,'+an+'\n\n';
 
-c+='СЕССИИ\n';
 c+='Начало,Конец,Магазин (товары),Сумма за время,Итого\n';
 cs.forEach(function(s){
 var st=new Date(s.st),en=new Date(s.et);
